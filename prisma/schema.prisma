@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
   output   = "../src/generated/prisma"
@@ -9,105 +10,107 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-model User {
-  id          String   @id @default(uuid())
-  name        String
-  email       String   @unique
-  password    String
-  points      Int      @default(0)
-  balance     Decimal  @default(0.00) @db.Decimal(18, 2)
-  currentRank Int?
-  lastRank    Int?
-  role        Role     @default(USER)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+model Usuario {
+  id            String   @id @default(uuid())
+  nombre        String
+  email         String   @unique
+  contrasena    String
+  puntos        Int      @default(0)
+  saldo         Decimal  @default(0.00) @db.Decimal(18, 2)
+  rangoActual   Int?
+  rangoAnterior Int?
+  rol           Rol      @default(USUARIO)
+  creadoEn      DateTime @default(now())
+  actualizadoEn DateTime @updatedAt
 
-  deposits     TrashDeposit[]       @relation("UserDeposits")
-  handledSetor TrashDeposit[]       @relation("HandledSetor")
-  balanceTxs   BalanceTransaction[]
-  withdraws    WithdrawRequest[]
+  depositos          DepositoBasura[]       @relation("DepositosUsuario")
+  depositosAtendidos DepositoBasura[]       @relation("AtendidoPorOperario")
+  transaccionesSaldo TransaccionSaldo[]
+  solicitudesRetiro  SolicitudRetiro[]
 }
 
-model TrashDeposit {
-  id     String @id @default(uuid())
-  user   User   @relation("UserDeposits", fields: [userId], references: [id])
-  userId String
+model DepositoBasura {
+  id        String   @id @default(uuid())
+  usuario   Usuario  @relation("DepositosUsuario", fields: [usuarioId], references: [id])
+  usuarioId String
+  operario   Usuario? @relation("AtendidoPorOperario", fields: [operarioId], references: [id])
+  operarioId String?
+  estado    Estado
+  creadoEn  DateTime @default(now())
+  firma     String
 
-  petugas   User?   @relation("HandledSetor", fields: [petugasId], references: [id])
-  petugasId String?
-
-  status    Status
-  createdAt DateTime @default(now())
-  signature String
-
-  items TrashDepositItem[]
+  items ItemDepositoBasura[]
 }
 
-model TrashDepositItem {
-  id             String       @id @default(uuid())
-  trashDeposit   TrashDeposit @relation(fields: [trashDepositId], references: [id])
-  trashDepositId String
-
-  trashType TrashType
-  weight    Float
-  points    Int
+model ItemDepositoBasura {
+  id               String         @id @default(uuid())
+  deposito         DepositoBasura @relation(fields: [depositoId], references: [id])
+  depositoId       String
+  tipoBasura TipoBasura
+  peso       Float
+  puntos     Int
 }
 
-model BalanceTransaction {
-  id     String @id @default(uuid())
-  user   User   @relation(fields: [userId], references: [id])
-  userId String
-
-  amount  Decimal        @db.Decimal(18, 2)
-  reason  String
-  refType BalanceRefType
-  refId   String?
-
-  createdAt DateTime @default(now())
+model TransaccionSaldo {
+  id        String   @id @default(uuid())
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId String
+  monto      Decimal             @db.Decimal(18, 2)
+  motivo     String
+  tipoRef    TipoReferenceSaldo
+  referenciaId String?
+  creadoEn DateTime @default(now())
 }
 
-model WithdrawRequest {
-  id     String @id @default(uuid())
-  user   User   @relation(fields: [userId], references: [id])
-  userId String
-
-  amount      Decimal @db.Decimal(18, 2)
-  method      String
-  destination String
-
-  status     WithdrawStatus
-  createdAt  DateTime       @default(now())
-  approvedAt DateTime?
+model SolicitudRetiro {
+  id        String   @id @default(uuid())
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId String
+  monto       Decimal @db.Decimal(18, 2)
+  metodo      String
+  destino     String
+  estado      EstadoRetiro
+  creadoEn    DateTime     @default(now())
+  aprobadoEn  DateTime?
 }
 
-enum BalanceRefType {
-  REWARD // dari setor sampah
-  WITHDRAW // permintaan tarik saldo
-  VOUCHER // tukar dengan voucher
-  MANUAL // admin adjustment
+enum TipoReferenceSaldo {
+  RECOMPENSA  // por depósito de basura
+  RETIRO      // solicitud de retiro de saldo
+  VOUCHER     // canje por voucher
+  MANUAL      // ajuste por administrador
 }
 
-enum WithdrawStatus {
-  PENDING
-  APPROVED
-  REJECTED
+enum EstadoRetiro {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
 }
 
-enum Role {
-  USER
-  PETUGAS
+enum Rol {
+  USUARIO
+  OPERARIO
   ADMIN
 }
 
-enum TrashType {
-  PLASTIC
-  PAPER
+enum TipoBasura {
+  PLASTICO
+  PAPEL
   METAL
-  ORGANIC
-  OTHER
+  ORGANICO
+  OTRO
 }
 
-enum Status {
-  APPROVED
-  REJECTED
+enum Estado {
+  APROBADO
+  RECHAZADO
 }
+
+
+
+
+
+
+
+
+        

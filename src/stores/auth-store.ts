@@ -1,11 +1,11 @@
-import { User } from "@/types";
+import { Usuario } from "@/types";
 import { create } from "zustand";
 
 interface AuthState {
-  user: User | null;
+  user: Usuario | null;
   isAuthenticated: boolean;
   isInitialized: boolean;
-  setUser: (user: User | null) => Promise<void>;
+  setUser: (user: Usuario | null) => Promise<void>;
   clearUser: () => Promise<void>;
   setInitialized: (value: boolean) => void;
 }

@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useDebounced } from "@/hooks/useDebounced";
 import { useLoading } from "@/hooks/useLoading";
 import { toast } from "sonner";
-import { Pagination } from "@/types";
+import { Paginacion } from "@/types";
 import { buildUrlWithParams } from "@/lib/utils";
 import { fetcher } from "@/lib/fetcher";
 
@@ -20,7 +20,7 @@ interface SearchHookConfig {
 interface SearchHookReturn<T> {
   // Data
   data: T | null | undefined;
-  pagination: Pagination;
+  pagination: Paginacion;
 
   // Search state
   searchInput: string;
@@ -64,11 +64,11 @@ export function useSearch<T = unknown>(
   // Component state
   const [searchInput, setSearchInput] = React.useState(currentQuery);
   const [data, setData] = React.useState<T | null | undefined>(null);
-  const [pagination, setPagination] = React.useState<Pagination>({
-    page: defaultPage,
+  const [pagination, setPagination] = React.useState<Paginacion>({
+    pagina: defaultPage,
     total: 0,
-    totalPages: 1,
-    limit: 10,
+    totalPaginas: 1,
+    limite: 10,
   });
 
   // Control flags
@@ -87,8 +87,8 @@ export function useSearch<T = unknown>(
           config: { withCredentials: true },
         });
 
-        if (!response.success) {
-          throw new Error("Gagal memuat data");
+        if (!response.exito) {
+          throw new Error("Error al cargar datos");
         }
 
         return { data: response, error: null };
@@ -147,12 +147,12 @@ export function useSearch<T = unknown>(
         }
 
         if (response.data) {
-          setData(response.data.data);
+          setData(response.data.datos);
           setPagination(
-            response.data.pagination || {
-              page: defaultPage,
-              totalPages: 1,
-              limit: 10,
+            response.data.paginacion || {
+              pagina: defaultPage,
+              totalPaginas: 1,
+              limite: 10,
               total: 0,
             },
           );

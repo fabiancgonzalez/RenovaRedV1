@@ -26,13 +26,13 @@ import EditProfileDialog from "./profileEdit";
 import ChangePasswordDialog from "./changePassword";
 
 import { useFetch } from "@/hooks/useFetch";
-import { UserData } from "@/types";
+import { DatosUsuario } from "@/types";
 import { formatOrdinalNumber } from "@/lib/utils";
 import { useAppActions, useIsBalanceVisible } from "@/stores/app-store";
 import Link from "next/link";
 
 export default function ProfileSection() {
-  const { data: user, fetch: refetchUser } = useFetch<UserData>({
+  const { data: user, fetch: refetchUser } = useFetch<DatosUsuario>({
     url: "/api/users/me",
     fetcherParams: {
       method: "get",
@@ -75,11 +75,11 @@ export default function ProfileSection() {
                 <div>
                   <div className="flex max-w-full items-center gap-3">
                     <h2 className="text-primary line-clamp-2 max-w-[12rem] text-xl font-semibold sm:max-w-[16rem] sm:text-2xl">
-                      {user?.name}
+                      {user?.nombre}
                     </h2>
                     <div className="bg-muted-foreground h-6 w-px" />
                     <p className="text-muted-foreground whitespace-nowrap">
-                      {user?.points ?? "-"} pts
+                      {user?.puntos ?? "-"} pts
                     </p>
                   </div>
                   <p className="text-muted-foreground text-sm">
@@ -89,13 +89,13 @@ export default function ProfileSection() {
 
                 <div>
                   <p className="flex items-center gap-x-1">
-                    Balance saat ini
+                    Balance actual
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <Info className="h-4 w-4" />
                       </TooltipTrigger>
                       <TooltipContent className="max-w-48 text-center">
-                        <p>jumlah balance yang terkumpul</p>
+                        <p>cantidad de saldo acumulado</p>
                       </TooltipContent>
                     </Tooltip>
                   </p>
@@ -107,11 +107,11 @@ export default function ProfileSection() {
                       }}
                     >
                       {isBalanceVisible
-                        ? user?.balance != null
+                        ? user?.saldo != null
                           ? new Intl.NumberFormat("id-ID", {
                               style: "currency",
                               currency: "IDR",
-                            }).format(Number(user.balance))
+                            }).format(Number(user.saldo))
                           : "0"
                         : "******"}
                     </span>
@@ -120,8 +120,8 @@ export default function ProfileSection() {
                       type="button"
                       aria-label={
                         isBalanceVisible
-                          ? "Sembunyikan saldo"
-                          : "Tampilkan saldo"
+                          ? "Ocultar saldo"
+                          : "Mostrar saldo"
                       }
                       onClick={toggleBalanceVisibility}
                       className="text-muted-foreground hover:text-primary flex-shrink-0 transition-colors duration-200"
@@ -136,20 +136,20 @@ export default function ProfileSection() {
                 </div>
                 <div>
                   <p className="flex items-center gap-x-1">
-                    Peringkat anda
+                    Tu posición
                     <Trophy className="h-4 w-4" />
                   </p>
                   <div className="text-muted-foreground flex items-center gap-x-1 text-sm">
-                    {user?.currentRank
-                      ? formatOrdinalNumber(user.currentRank)
+                    {user?.rangoActual
+                      ? formatOrdinalNumber(user.rangoActual)
                       : "-"}
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        {typeof user?.currentRank === "number" &&
-                        typeof user?.lastRank === "number" ? (
-                          user.currentRank < user.lastRank ? (
+                        {typeof user?.rangoActual === "number" &&
+                        typeof user?.rangoAnterior === "number" ? (
+                          user.rangoActual < user.rangoAnterior ? (
                             <ChevronUp className="text-primary h-4 w-4" />
-                          ) : user.currentRank > user.lastRank ? (
+                          ) : user.rangoActual > user.rangoAnterior ? (
                             <ChevronDown className="text-destructive h-4 w-4" />
                           ) : (
                             <Minus className="text-muted-foreground h-4 w-4" />
@@ -160,14 +160,14 @@ export default function ProfileSection() {
                       </TooltipTrigger>
                       <TooltipContent className="max-w-48 text-center">
                         <p>
-                          {typeof user?.currentRank === "number" &&
-                          typeof user?.lastRank === "number"
-                            ? user.currentRank < user.lastRank
-                              ? "Peringkatmu naik"
-                              : user.currentRank > user.lastRank
-                                ? "Peringkatmu turun"
-                                : "Peringkatmu tidak berubah"
-                            : "Data peringkat belum tersedia"}
+                          {typeof user?.rangoActual === "number" &&
+                          typeof user?.rangoAnterior === "number"
+                            ? user.rangoActual < user.rangoAnterior
+                              ? "Tu posición sube"
+                              : user.rangoActual > user.rangoAnterior
+                                ? "Tu posición baja"
+                                : "Tu posición no cambió"
+                            : "Datos de clasificación no disponibles"}
                         </p>
                       </TooltipContent>
                     </Tooltip>
@@ -192,10 +192,10 @@ export default function ProfileSection() {
               <Card className="hover:border-primary flex h-full cursor-pointer flex-col items-center justify-center gap-2 p-6 transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
                 <Upload className="text-primary h-12 w-12" />
                 <h3 className="text-primary text-center text-lg font-semibold">
-                  Setor Sampah
+                  Depositar basura
                 </h3>
                 <p className="text-muted-foreground text-center text-sm">
-                  Input data sampah warga untuk verifikasi
+                  Introduce los datos de basura de los ciudadanos para verificar
                 </p>
               </Card>
             </Link>
@@ -204,10 +204,10 @@ export default function ProfileSection() {
               <Card className="hover:border-primary flex h-full cursor-pointer flex-col items-center justify-center gap-2 p-6 transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
                 <Clock className="text-primary h-12 w-12" />
                 <h3 className="text-primary text-center text-lg font-semibold">
-                  Riwayat Setoran
+                  Historial de depósitos
                 </h3>
                 <p className="text-muted-foreground text-center text-sm">
-                  Melihat riwayat verifikasi dan setoran sampah
+                  Ver el historial de verificación y depósitos de basura
                 </p>
               </Card>
             </Link>
@@ -216,10 +216,10 @@ export default function ProfileSection() {
               <Card className="hover:border-primary flex h-full cursor-pointer flex-col items-center justify-center gap-2 p-6 transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
                 <Clock className="text-primary h-12 w-12" />
                 <h3 className="text-primary text-center text-lg font-semibold">
-                  Riwayat Transaksi Balance
+                  Historial de transacciones de saldo
                 </h3>
                 <p className="text-muted-foreground text-center text-sm">
-                  Melihat riwayat transaksi saldo pengguna
+                  Ver historial de transacciones de saldo del usuario
                 </p>
               </Card>
             </Link>
@@ -230,7 +230,7 @@ export default function ProfileSection() {
                   Withdraw
                 </h3>
                 <p className="text-muted-foreground text-center text-sm">
-                  Proses penarikan saldo pengguna
+                  Procesar retiros de saldo del usuario
                 </p>
               </Card>
             </Link>

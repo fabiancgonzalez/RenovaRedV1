@@ -12,37 +12,37 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { User } from "@/types";
+import { Usuario } from "@/types";
 import { Card } from "@/components/ui/card";
-import { EditPetugasDialog } from "@/components/pages/admin/petugas/editPetugas";
-import { DeletePetugasDialog } from "@/components/pages/admin/petugas/deletePetugas";
-import { AddPetugasDialog } from "@/components/pages/admin/petugas/addPetugas";
+import { EditoperariosDialog } from "@/components/pages/admin/operarios/editOperarios";
+import { DeleteoperariosDialog } from "@/components/pages/admin/operarios/deleteOperarios";
+import { AddoperariosDialog } from "@/components/pages/admin/operarios/addOperarios";
 import Pagination from "@/components/Pagination";
 import { Input } from "@/components/ui/input";
 import { useSearch } from "@/hooks/useSearch";
 import { withSuspense } from "@/hoc/withSuspense";
 
-export default withSuspense(Petugas);
+export default withSuspense(operarios);
 
-function Petugas() {
+function operarios() {
   const {
-    data: petugas,
+    data: operarios,
     pagination,
     searchInput,
     handleSearchInputChange,
     handlePageChange,
     refreshData,
-  } = useSearch<(User & { createdAt: Date })[]>({
-    apiEndpoint: "/api/admin/petugas",
-    loadingKey: "admin-petugas",
+  } = useSearch<(Usuario & { createdAt: Date })[]>({
+    apiEndpoint: "/api/admin/operarios",
+    loadingKey: "admin-operarios",
     debounceMs: 500,
   });
 
-  const handlePetugasUpdate = React.useCallback(() => {
+  const handleoperariosUpdate = React.useCallback(() => {
     refreshData();
   }, [refreshData]);
 
-  const handlePetugasDelete = React.useCallback(() => {
+  const handleoperariosDelete = React.useCallback(() => {
     refreshData();
   }, [refreshData]);
 
@@ -50,10 +50,10 @@ function Petugas() {
     <RootLayout header={<Navbar />} footer={<Footer />}>
       <section className="space-y-6 px-4 py-6 md:px-8">
         <div>
-          <h3 className="text-xl font-semibold md:text-2xl">Daftar Pengguna</h3>
+          <h3 className="text-xl font-semibold md:text-2xl">Lista de operarios</h3>
           <p className="text-muted-foreground text-sm md:text-base">
-            Kelola data pengguna yang terdaftar dalam sistem. Lihat informasi
-            akun, ubah data pengguna, atau hapus pengguna jika diperlukan.
+            Gestiona los datos de los operarios registrados en el sistema. Ve información
+            de la cuenta, modifica datos del operario o elimina operarios si es necesario.
           </p>
         </div>
 
@@ -65,26 +65,26 @@ function Petugas() {
               onSubmit={(e) => e.preventDefault()}
             >
               <Input
-                placeholder="Cari nama atau email..."
+                placeholder="Buscar nombre o correo..."
                 value={searchInput}
                 onChange={handleSearchInputChange}
                 className="w-full max-w-md"
               />
             </form>
-            <AddPetugasDialog onSuccess={handlePetugasUpdate} />
+            <AddoperariosDialog onSuccess={handleoperariosUpdate} />
           </div>
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>ID</TableHead>
                 <TableHead>Email</TableHead>
-                <TableHead>Nama</TableHead>
-                <TableHead>Tanggal</TableHead>
-                <TableHead>Aksi</TableHead>
+                <TableHead>Nombre</TableHead>
+                <TableHead>Fecha</TableHead>
+                <TableHead>Acciones</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {petugas?.map((user) => (
+              {operarios?.map((user) => (
                 <TableRow key={user.id}>
                   <TableCell>
                     <span className="block max-w-20 truncate overflow-hidden text-ellipsis whitespace-nowrap">
@@ -92,7 +92,7 @@ function Petugas() {
                     </span>
                   </TableCell>
                   <TableCell>{user.email}</TableCell>
-                  <TableCell>{user.name}</TableCell>
+                  <TableCell>{user.nombre}</TableCell>
                   <TableCell>
                     {new Date(user.createdAt).toLocaleString("id-ID", {
                       dateStyle: "medium",
@@ -100,13 +100,13 @@ function Petugas() {
                     })}
                   </TableCell>
                   <TableCell className="space-x-2">
-                    <EditPetugasDialog
-                      petugas={user}
-                      onSuccess={handlePetugasUpdate}
+                    <EditoperariosDialog
+                      operarios={user}
+                      onSuccess={handleoperariosUpdate}
                     />
-                    <DeletePetugasDialog
-                      petugas={user}
-                      onSuccess={handlePetugasDelete}
+                    <DeleteoperariosDialog
+                      operarios={user}
+                      onSuccess={handleoperariosDelete}
                     />
                   </TableCell>
                 </TableRow>
@@ -117,8 +117,8 @@ function Petugas() {
 
         <div className="flex items-center justify-center">
           <Pagination
-            currentPage={pagination?.page || 1}
-            totalPages={pagination?.totalPages || 1}
+            currentPage={pagination?.pagina || 1}
+            totalPages={pagination?.totalPaginas || 1}
             onPageChange={handlePageChange}
           />
         </div>

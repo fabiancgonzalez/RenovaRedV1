@@ -7,10 +7,10 @@ export const updateUserSchema = z
       .transform((val) => (val.trim() === "" ? undefined : val.trim()))
       .optional()
       .refine((val) => !val || val.length >= 2, {
-        message: "Nama minimal 2 karakter",
+        message: "Nombre mínimo 2 caracteres",
       })
       .refine((val) => !val || val.length <= 50, {
-        message: "Nama maksimal 50 karakter",
+        message: "Nombre máximo 50 caracteres",
       }),
 
     email: z
@@ -18,10 +18,10 @@ export const updateUserSchema = z
       .transform((val) => (val.trim() === "" ? undefined : val.trim()))
       .optional()
       .refine((val) => !val || z.email().safeParse(val).success, {
-        message: "Format email tidak valid",
+        message: "Formato de correo electrónico no válido",
       }),
   })
   .refine((data) => data.name !== undefined || data.email !== undefined, {
-    message: "Minimal isi salah satu: Nama atau Email",
+    message: "Complete al menos uno: Nombre o correo electrónico",
     path: ["name"],
   });

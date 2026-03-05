@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import RootLayout from "@/components/layouts/RootLayout";
+import { Usuario } from "@/types";
+
 import { useAuthUser } from "@/stores/auth-store";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -45,7 +47,7 @@ export default function Dashboard() {
       <section className="space-y-6">
         <div>
           <h3 className="text-2xl font-semibold">
-            Halo Admin, <span className="text-primary">{user?.name}</span>!
+            Halo Admin, <span className="text-primary">{user?.nombre}</span>!
           </h3>
         </div>
 
@@ -55,13 +57,13 @@ export default function Dashboard() {
 
           <div className="grid gap-6 md:grid-cols-2">
             <div className="md:col-span-2">
-              <TransactionGraphics data={analytics?.transaksiPerBulan} />
+              <TransactionGraphics data={analytics?.transaccionesPorMes} />
             </div>
             <div className="md:col-span-1">
-              <TransactionStatusChart data={analytics?.transaksiStatus} />
+              <TransactionStatusChart data={analytics?.estadoTransacciones} />
             </div>
             <div className="md:col-span-1">
-              <TrashTypeTotalChart data={analytics?.totalSampah} />
+              <TrashTypeTotalChart data={analytics?.totalBasura} />
             </div>
           </div>
         </div>

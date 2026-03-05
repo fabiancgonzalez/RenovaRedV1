@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
       where: { email: email.toLowerCase() },
     });
 
-    if (isUserExist) return response(400, "Pengguna sudah terdaftar");
+    if (isUserExist) return response(400, "El usuario ya está registrado");
 
     const SALT_ROUNDS = 12;
     const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
@@ -63,8 +63,8 @@ export async function POST(req: NextRequest) {
 
     return res;
   } catch (err) {
-    // menangkap error pada server
+    // catch server error
     console.error(`error : ${(err as Error).message}`);
-    return response(500, "Terjadi kesalahan");
+    return response(500, "Ocurrió un error");
   }
 }

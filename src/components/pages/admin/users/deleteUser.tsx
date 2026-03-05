@@ -33,10 +33,10 @@ export function DeleteUserDialog({ user, onSuccess }: DeleteUserDialogProps) {
         });
 
         onSuccess();
-        toast.success(`User "${user.name}" berhasil dihapus`);
+        toast.success(`Usuario "${user.name}" eliminado exitosamente`);
       } catch (error) {
         console.error("delete User error:", error);
-        toast.error((error as Error).message || "Terjadi kesalahan");
+        toast.error((error as Error).message || "Ocurrió un error");
       } finally {
         setOpen(false);
       }
@@ -52,16 +52,16 @@ export function DeleteUserDialog({ user, onSuccess }: DeleteUserDialogProps) {
           size="sm"
           onClick={() => setOpen(true)}
         >
-          Hapus
+          Eliminar
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Hapus Pengguna</DialogTitle>
+          <DialogTitle>Eliminar usuario</DialogTitle>
         </DialogHeader>
         <p className="text-sm">
-          Apakah kamu yakin ingin menghapus pengguna{" "}
-          <strong>{user.name}</strong>? Tindakan ini tidak dapat dibatalkan.
+          ¿Estás seguro de que quieres eliminar al usuario {" "}
+          <strong>{user.name}</strong>? Esta acción no se puede deshacer.
         </p>
         <DialogFooter className="mt-4">
           <Button
@@ -70,7 +70,7 @@ export function DeleteUserDialog({ user, onSuccess }: DeleteUserDialogProps) {
             onClick={() => setOpen(false)}
             disabled={isPending}
           >
-            Batal
+            Cancelar
           </Button>
           <Button
             className="cursor-pointer"
@@ -78,7 +78,7 @@ export function DeleteUserDialog({ user, onSuccess }: DeleteUserDialogProps) {
             onClick={handleDelete}
             disabled={isPending}
           >
-            {isPending ? "Menghapus..." : "Hapus"}
+            {isPending ? "Eliminando..." : "Eliminar"}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,18 +1,18 @@
 import React from "react";
 
 export const metadata = {
-  title: "Menu Setor Sampah | GreenPay",
+  title: "Menú de depósito de basura | RENOVARED",
   description:
-    "Akses berbagai fitur setor sampah di GreenPay. Pilih jenis sampah, lihat harga, dan mulai ubah sampah jadi saldo digital.",
+    "Accede a varias funciones de depósito de basura en RENOVARED. Elige el tipo de basura, mira precios y comienza a convertir basura en saldo digital.",
   alternates: {
     canonical: `${process.env.APP_URL}/trash`,
   },
   openGraph: {
-    title: "Menu Setor Sampah | GreenPay",
+    title: "Menú de depósito de basura | RENOVARED",
     description:
-      "Temukan semua fitur setor sampah di GreenPay. Dukung lingkungan bersih sambil mendapatkan saldo digital.",
+      "Encuentra todas las funciones de depósito de basura en RENOVARED. Apoya un ambiente limpio mientras obtienes saldo digital.",
     url: `${process.env.APP_URL}/trash`,
-    siteName: "GreenPay",
+    siteName: "RENOVARED",
     type: "website",
   },
 };

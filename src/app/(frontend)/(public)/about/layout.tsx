@@ -1,18 +1,18 @@
 import React from "react";
 
 export const metadata = {
-  title: "Tentang Kami | GreenPay",
+title: "Sobre Nosotros | RenovaRed",
   description:
-    "Kenali GreenPay: platform digital yang memberdayakan masyarakat dalam mengelola sampah dan mendukung ekonomi hijau.",
+    "Conoce RenovaRed: la plataforma digital que empodera a la comunidad en la gestión de residuos y apoya la economía verde.",
   alternates: {
     canonical: `${process.env.APP_URL}/about`,
   },
   openGraph: {
-    title: "Tentang Kami | GreenPay",
+    title: "Sobre Nosotros | RenovaRed",
     description:
-      "Temui tim di balik GreenPay dan misi kami dalam mewujudkan lingkungan yang lebih bersih dan berkelanjutan.",
+      "Conoce al equipo detrás de RenovaRed y nuestra misión de lograr un ambiente más limpio y sostenible.",
     url: `${process.env.APP_URL}/about`,
-    siteName: "GreenPay",
+    siteName: "RenovaRed",
     type: "profile",
   },
 };

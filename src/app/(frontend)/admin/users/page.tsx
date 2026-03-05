@@ -12,7 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { User } from "@/types";
+import { Usuario } from "@/types";
 import { EditUserDialog } from "@/components/pages/admin/users/editUser";
 import { Card } from "@/components/ui/card";
 import { DeleteUserDialog } from "@/components/pages/admin/users/deleteUser";
@@ -31,7 +31,7 @@ function Users() {
     handleSearchInputChange,
     handlePageChange,
     refreshData,
-  } = useSearch<(User & { createdAt: Date })[]>({
+  } = useSearch<(Usuario & { createdAt: Date })[]>({
     apiEndpoint: "/api/admin/users",
     loadingKey: "admin-users",
     debounceMs: 500,
@@ -49,10 +49,10 @@ function Users() {
     <RootLayout header={<Navbar />} footer={<Footer />}>
       <section className="space-y-6 px-4 py-6 md:px-8">
         <div>
-          <h3 className="text-xl font-semibold md:text-2xl">Daftar Pengguna</h3>
+          <h3 className="text-xl font-semibold md:text-2xl">Lista de usuarios</h3>
           <p className="text-muted-foreground text-sm md:text-base">
-            Kelola data pengguna yang terdaftar dalam sistem. Lihat informasi
-            akun, ubah data pengguna, atau hapus pengguna jika diperlukan.
+            Gestiona los datos de los usuarios registrados en el sistema. Ve información
+            de la cuenta, modifica datos del usuario o elimina usuarios si es necesario.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ function Users() {
               onSubmit={(e) => e.preventDefault()}
             >
               <Input
-                placeholder="Cari nama atau email..."
+                placeholder="Buscar nombre o correo..."
                 value={searchInput}
                 onChange={handleSearchInputChange}
                 className="w-full max-w-md"
@@ -73,12 +73,12 @@ function Users() {
 
           {users?.length === 0 && !searchInput ? (
             <div className="flex min-h-[200px] items-center justify-center">
-              <p className="text-muted-foreground">Belum ada data pengguna</p>
+              <p className="text-muted-foreground">No hay datos de usuarios</p>
             </div>
           ) : users?.length === 0 && searchInput ? (
             <div className="flex min-h-[200px] items-center justify-center">
               <p className="text-muted-foreground">
-                {`Tidak ditemukan pengguna dengan kata kunci "${searchInput}"`}
+                {`No se encontró ningún usuario con la palabra clave "${searchInput}"`}
               </p>
             </div>
           ) : (
@@ -87,9 +87,9 @@ function Users() {
                 <TableRow>
                   <TableHead>ID</TableHead>
                   <TableHead>Email</TableHead>
-                  <TableHead>Nama</TableHead>
-                  <TableHead>Tanggal</TableHead>
-                  <TableHead>Aksi</TableHead>
+                  <TableHead>Nombre</TableHead>
+                  <TableHead>Fecha</TableHead>
+                  <TableHead>Acciones</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -101,7 +101,7 @@ function Users() {
                       </span>
                     </TableCell>
                     <TableCell>{user.email}</TableCell>
-                    <TableCell>{user.name}</TableCell>
+                    <TableCell>{user.nombre}</TableCell>
                     <TableCell>
                       {new Date(user.createdAt).toLocaleString("id-ID", {
                         dateStyle: "medium",
@@ -125,11 +125,11 @@ function Users() {
           )}
         </Card>
 
-        {pagination.totalPages > 1 && (
+        {pagination.totalPaginas > 1 && (
           <div className="flex items-center justify-center">
             <Pagination
-              currentPage={pagination.page}
-              totalPages={pagination.totalPages}
+              currentPage={pagination.pagina}
+              totalPages={pagination.totalPaginas}
               onPageChange={handlePageChange}
             />
           </div>

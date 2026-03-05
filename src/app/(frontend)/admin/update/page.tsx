@@ -27,10 +27,10 @@ export default function Update() {
           method: "post",
           config: { withCredentials: true },
         });
-        toast.success("Update rank semua pengguna sukes!");
+        toast.success("¡Actualización de ranking de todos los usuarios exitosa!");
       } catch (error) {
         console.error("update rank error:", error);
-        toast.error((error as Error).message || "Terjadi kesalahan");
+        toast.error((error as Error).message || "Ocurrió un error");
       }
     });
   }
@@ -40,11 +40,11 @@ export default function Update() {
       <section className="space-y-6 py-6">
         <div className="space-y-1 text-center">
           <h1 className="text-3xl font-bold tracking-tight">
-            Manajemen Sistem
+            Gestión del sistema
           </h1>
           <p className="text-muted-foreground text-sm">
-            Fitur ini digunakan untuk memperbarui peringkat seluruh pengguna
-            berdasarkan transaksi terkini.
+            Esta función se usa para actualizar el ranking de todos los usuarios
+            según las transacciones recientes.
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export default function Update() {
                 Update Rank
               </CardTitle>
               <CardDescription>
-                memperbarui ranking user pada leaderboard.
+                actualizar el ranking de usuarios en la tabla de clasificación.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -68,10 +68,10 @@ export default function Update() {
                 {isPending ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Memproses...
+                    Procesando...
                   </>
                 ) : (
-                  "Mulai Update Rank"
+                  "Iniciar actualización de ranking"
                 )}
               </Button>
             </CardContent>

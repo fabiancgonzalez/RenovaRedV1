@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import ProfileSection from "@/components/pages/user/dashboard/profile";
 import { withAuth } from "@/hoc/withAuth";
 
-export default withAuth(Dashboard, "/login", ["USER"]);
+export default withAuth(Dashboard, "/login", ["USUARIO"]);
 
 function Dashboard() {
   return (

@@ -5,29 +5,28 @@ import * as React from "react";
 const steps = [
   {
     icon: <Trash2 className="text-primary h-10 w-10" />,
-    title: "Kumpulkan Sampah",
-    desc: "Kumpulkan sampah sesuai jenisnya",
+    title: "Recolecta la Basura",
+    desc: "Recolecta la basura según su tipo",
   },
   {
     icon: <QrCode className="text-primary h-10 w-10" />,
-    title: "Scan QR",
-    desc: "Datang ke mitra GreenPay, scan QR, saldo langsung masuk",
+    title: "Escanea el QR",
+    desc: "Ve al punto RenovaRed, escanea el QR y el saldo se acredita al instante",
   },
   {
     icon: <ShoppingCart className="text-primary h-10 w-10" />,
-    title: "Tarik atau Belanja",
-    desc: "Saldo bisa dipakai untuk belanja digital atau tarik tunai",
+    title: "Retira o Compra",
+    desc: "El saldo puede usarse para compras digitales o retiro en efectivo",
   },
 ];
 
-export default function HowItWorksSection() {
+export default function ComoFuncionaSeccion() {
   return (
     <section className="space-y-6">
       <div className="flex flex-col items-center justify-center space-y-1 text-center">
-        <h1 className="text-4xl font-bold md:text-5xl">Gimana Ini Bekerja?</h1>
+        <h1 className="text-4xl font-bold md:text-5xl">¿Cómo Funciona?</h1>
         <p className="text-muted-foreground max-w-md text-sm">
-          Ikuti 3 langkah mudah ini untuk menukar sampahmu jadi saldo digital di
-          GreenPay.
+          Sigue estos 3 sencillos pasos para convertir tu basura en saldo digital en RenovaRed.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

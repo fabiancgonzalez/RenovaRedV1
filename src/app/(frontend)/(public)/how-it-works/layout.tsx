@@ -1,18 +1,18 @@
 import React from "react";
 
 export const metadata = {
-  title: "Cara Kerja | GreenPay",
+  title: "Cómo funciona | RenovaRed",
   description:
-    "Pelajari bagaimana GreenPay mengubah sampah Anda menjadi saldo digital dengan sistem yang transparan dan efisien.",
+    "Aprende cómo RenovaRed convierte tu basura en saldo digital con un sistema transparente y eficiente.",
   alternates: {
     canonical: `${process.env.APP_URL}/how-it-works`,
   },
   openGraph: {
-    title: "Cara Kerja | GreenPay",
+    title: "Cómo funciona | RenovaRed",
     description:
-      "Jelajahi langkah-langkah penukaran sampah menjadi saldo digital dengan GreenPay.",
+      "Explora los pasos para cambiar basura por saldo digital con RenovaRed.",
     url: `${process.env.APP_URL}/how-it-works`,
-    siteName: "GreenPay",
+    siteName: "RenovaRed",
     type: "article",
   },
 };

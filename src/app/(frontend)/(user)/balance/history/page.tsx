@@ -15,14 +15,14 @@ import {
 } from "@/components/ui/table";
 import { withSuspense } from "@/hoc/withSuspense";
 import { usePagination } from "@/hooks/usePagination";
-import { BalanceHistoryData } from "@/types";
+import { HistorialSaldo } from "@/types";
 import * as React from "react";
 
 export default withSuspense(BalanceHistoryPage);
 
 function BalanceHistoryPage() {
   const { data, pagination, handlePageChange } =
-    usePagination<BalanceHistoryData>({
+    usePagination<HistorialSaldo[]>({
       apiEndpoint: "/api/balance/history",
     });
 
@@ -33,10 +33,10 @@ function BalanceHistoryPage() {
     >
       <section className="grid space-y-6">
         <div>
-          <h3 className="text-2xl font-semibold">Riwayat Saldo</h3>
+          <h3 className="text-2xl font-semibold">Historial de saldo</h3>
           <p className="text-muted-foreground text-sm">
-            Semua transaksi saldo kamu tercatat di sini, termasuk penambahan dan
-            pengurangan saldo.
+            Todas tus transacciones de saldo están registradas aquí, incluyendo incrementos y
+            decrementos de saldo.
           </p>
         </div>
 
@@ -45,15 +45,15 @@ function BalanceHistoryPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>ID</TableHead>
-                <TableHead>Jumlah</TableHead>
-                <TableHead>Alasan</TableHead>
-                <TableHead>Tipe Referensi</TableHead>
+                <TableHead>Cantidad</TableHead>
+                <TableHead>Razón</TableHead>
+                <TableHead>Tipo de referencia</TableHead>
                 <TableHead>Ref ID</TableHead>
-                <TableHead>Tanggal</TableHead>
+                <TableHead>Fecha</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {data && data.length > 0 ? (
+              {Array.isArray(data) && data.length > 0 ? (
                 data.map((tx) => (
                   <TableRow key={tx.id}>
                     <TableCell>
@@ -63,21 +63,21 @@ function BalanceHistoryPage() {
                     </TableCell>
                     <TableCell
                       className={
-                        Number(tx.amount) > 0
+                        Number(tx.monto) > 0
                           ? "text-primary"
                           : "text-destructive"
                       }
                     >
-                      {Number(tx.amount) > 0 ? "+" : ""}
-                      {Number(tx.amount).toLocaleString("id-ID")}
+                      {Number(tx.monto) > 0 ? "+" : ""}
+                      {Number(tx.monto).toLocaleString("id-ID")}
                     </TableCell>
-                    <TableCell>{tx.reason}</TableCell>
+                    <TableCell>{tx.motivo}</TableCell>
                     <TableCell>
-                      <Badge variant="secondary">{tx.refType}</Badge>
+                      <Badge variant="secondary">{tx.tipoReferencia }</Badge>
                     </TableCell>
-                    <TableCell>{tx.refId ?? "-"}</TableCell>
+                    <TableCell>{tx.idReferencia ?? "-"}</TableCell>
                     <TableCell>
-                      {new Date(tx.createdAt).toLocaleString("id-ID")}
+                      {new Date(tx.creadoEn).toLocaleString("id-ID")}
                     </TableCell>
                   </TableRow>
                 ))
@@ -87,7 +87,7 @@ function BalanceHistoryPage() {
                     colSpan={6}
                     className="text-muted-foreground p-6 text-center"
                   >
-                    Tidak ada riwayat saldo
+                    No hay historial de saldo
                   </TableCell>
                 </TableRow>
               )}
@@ -97,8 +97,8 @@ function BalanceHistoryPage() {
 
         <div className="flex items-center justify-center">
           <Pagination
-            currentPage={pagination?.page || 1}
-            totalPages={pagination?.totalPages || 1}
+            currentPage={pagination?.pagina || 1}
+            totalPages={pagination?.totalPaginas || 1}
             onPageChange={handlePageChange}
           />
         </div>

@@ -29,11 +29,11 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { UserData } from "@/types";
+import { DatosUsuario } from "@/types";
 import { fetcher } from "@/lib/fetcher";
 
 interface EditProfileDialogProps {
-  user: UserData;
+  user: DatosUsuario;
   onSuccess: () => void;
 }
 
@@ -48,7 +48,7 @@ export default function EditProfileDialog({
     resolver: zodResolver(updateUserSchema),
     defaultValues: {
       email: user?.email || "",
-      name: user?.name || "",
+      name: user?.nombre || "",
     },
   });
 
@@ -69,12 +69,12 @@ export default function EditProfileDialog({
           },
         });
 
-        toast.success("Profile telah diperbarui");
+        toast.success("Perfil actualizado");
         onSuccess();
         setOpen(false);
       } catch (error) {
-        console.error("profile edit error:", error);
-        toast.error((error as Error).message || "Terjadi kesalahan");
+        console.error("perfil con error:", error);
+        toast.error((error as Error).message || "Ocurrió un error");
       }
     });
   }
@@ -83,12 +83,12 @@ export default function EditProfileDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button className="cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
-          Edit Profil
+          Editar Perfil
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md gap-0 overflow-hidden rounded-xl p-0">
         <DialogHeader className="flex items-center justify-center">
-          <DialogTitle className="sr-only">Edit Profil</DialogTitle>
+          <DialogTitle className="sr-only">Editar Perfil</DialogTitle>
           <div className="w-full">
             <Image
               src="/banner.png"
@@ -116,11 +116,11 @@ export default function EditProfileDialog({
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nama</FormLabel>
+                    <FormLabel>Nombre</FormLabel>
                     <FormControl>
                       <Input
                         type="text"
-                        placeholder="Your name"
+                        placeholder="Tu nombre"
                         className="focus-visible:ring-primary"
                         {...field}
                       />
@@ -138,7 +138,7 @@ export default function EditProfileDialog({
                     <FormControl>
                       <Input
                         type="email"
-                        placeholder="you@example.com"
+                        placeholder="tu@example.com"
                         className="focus-visible:ring-primary"
                         {...field}
                       />
@@ -153,7 +153,7 @@ export default function EditProfileDialog({
                 className="w-full cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]"
                 disabled={isPending}
               >
-                {isPending ? "Loading..." : "Simpan"}
+                {isPending ? "Cargando..." : "Guardar"}
               </Button>
             </form>
           </Form>

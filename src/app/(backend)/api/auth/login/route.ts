@@ -27,15 +27,15 @@ export async function POST(req: NextRequest) {
       select: { password: true, id: true, name: true, email: true, role: true },
     });
 
-    // jika user tidak terdaftar
-    if (!user) return response(404, "Pengguna belum terdaftar");
+    // if user not registered
+    if (!user) return response(404, "El usuario aún no está registrado");
 
     // compare password dari input dengan password dari database
     const isPasswordMatching = await bcrypt.compare(password, user.password);
 
-    // jika compare tidak cocok
+    // if comparison fails
     if (!isPasswordMatching)
-      return response(401, "Email atau Password tidak cocok");
+      return response(401, "El correo electrónico o la contraseña no coinciden");
 
     // membuat token jwt
     const token = signToken({
@@ -64,8 +64,8 @@ export async function POST(req: NextRequest) {
 
     return res;
   } catch (err) {
-    // menangkap error pada server
+    // catch server error
     console.error(`error : ${(err as Error).message}`);
-    return response(500, "Terjadi kesalahan");
+    return response(500, "Ocurrió un error");
   }
 }

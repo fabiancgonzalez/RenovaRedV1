@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import GreenPayIcon from "./icons/GreenPay";
+import GreenPayIcon from "./icons/RenovaRed";
 import ToggleTheme from "./ToggleTheme";
 import { Menu, X } from "lucide-react";
 import {
@@ -83,7 +83,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center justify-center gap-x-1">
             <GreenPayIcon className="text-primary h-8 w-8" />
             <span>
-              <span className="text-primary">Green</span>Pay
+              <span className="text-primary">Renova</span>REd
             </span>
           </Link>
         </h1>
@@ -93,16 +93,16 @@ export default function Navbar() {
       <nav className="hidden lg:block">
         <ul className="flex items-center justify-center text-sm lg:space-x-6 xl:space-x-12">
           <li className="hover:text-primary transition-colors">
-            <Link href="/">Beranda</Link>
+            <Link href="/">Inicio</Link>
           </li>
           <li className="hover:text-primary transition-colors">
-            <Link href="/how-it-works">Cara Kerja</Link>
+            <Link href="/how-it-works">Cómo funciona</Link>
           </li>
           <li className="hover:text-primary transition-colors">
-            <Link href="/leaderboard">Leaderboard</Link>
+            <Link href="/leaderboard">Tabla de clasificación</Link>
           </li>
           <li className="hover:text-primary transition-colors">
-            <Link href="/about">Tentang Kami</Link>
+            <Link href="/about">Sobre nosotros</Link>
           </li>
         </ul>
       </nav>
@@ -144,7 +144,7 @@ export default function Navbar() {
                 >
                   <GreenPayIcon className="text-primary h-8 w-8" />
                   <span>
-                    <span className="text-primary">Green</span>Pay
+                    <span className="text-primary">Renova</span>REd
                   </span>
                 </Link>
               </h1>
@@ -220,16 +220,16 @@ function NavbarAction({
       {!isAuthenticated ? (
         <>
           <Button className="cursor-pointer" variant="outline" asChild>
-            <Link href="/login" aria-label="Login ke akun GreenPay">
-              Login
+            <Link href="/login" aria-label="Iniciar sesión en RenovaRED">
+              Iniciar sesión
             </Link>
           </Button>
           <Button
             className="cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]"
             asChild
           >
-            <Link href="/register" aria-label="Daftar akun GreenPay">
-              Daftar
+            <Link href="/register" aria-label="Registrarse en RenovaRED">
+              Registrarse
             </Link>
           </Button>
         </>
@@ -244,40 +244,40 @@ function NavbarAction({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="p-3" align="end">
-            {user?.role === "ADMIN" && (
+            {user?.rol === "ADMIN" && (
               <>
                 <DropdownMenuItem asChild className="cursor-pointer">
                   <Link href="/admin/dashboard">Dashboard</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer">
-                  <Link href="/admin/users">Kelola User</Link>
+                  <Link href="/admin/users">Gestionar usuarios</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer">
-                  <Link href="/admin/petugas">Manajemen Petugas</Link>
+                  <Link href="/admin/operarios">Gestión de personal</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer">
-                  <Link href="/admin/update">CRON Update</Link>
+                  <Link href="/admin/update">Actualizar CRON</Link>
                 </DropdownMenuItem>
               </>
             )}
-            {user?.role === "PETUGAS" && (
+            {user?.rol === "OPERARIOS" && (
               <>
                 <DropdownMenuItem asChild className="cursor-pointer">
-                  <Link href="/petugas/dashboard">Dashboard</Link>
+                  <Link href="/operarios/dashboard">Dashboard</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer">
-                  <Link href="/trash/verify">Verifikasi Setoran</Link>
+                  <Link href="/trash/verify">Verificar depósito</Link>
                 </DropdownMenuItem>
               </>
             )}
 
-            {user?.role === "USER" && (
+            {user?.rol === "USUARIO" && (
               <>
                 <DropdownMenuItem asChild className="cursor-pointer">
                   <Link href="/dashboard">Dashboard</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild className="cursor-pointer">
-                  <Link href="/trash">Setor Sampah</Link>
+                  <Link href="/trash">Depositar basura</Link>
                 </DropdownMenuItem>
               </>
             )}
@@ -298,17 +298,17 @@ function NavbarAction({
 
               <DialogContent className="sm:max-w-[400px]">
                 <DialogHeader>
-                  <DialogTitle>Keluar dari akun?</DialogTitle>
+                  <DialogTitle>SALIR?</DialogTitle>
                   <DialogDescription>
-                    Apakah kamu yakin ingin keluar? Kamu harus login lagi untuk
-                    mengakses dashboard.
+                    ¿Estás seguro de que quieres salir? Tendrás que iniciar sesión de
+                    nuevo para acceder al panel.
                   </DialogDescription>
                 </DialogHeader>
 
                 <DialogFooter className="pt-4">
                   <DialogClose asChild>
                     <Button variant="outline" className="cursor-pointer">
-                      Batal
+                      Cancelar
                     </Button>
                   </DialogClose>
                   <DialogClose asChild>
@@ -317,7 +317,7 @@ function NavbarAction({
                       onClick={onLogout}
                       className="cursor-pointer"
                     >
-                      Ya, Keluar
+                      Sí, salir
                     </Button>
                   </DialogClose>
                 </DialogFooter>
@@ -346,12 +346,12 @@ function MobileProfileMenu({
       <div className="flex flex-col space-y-3">
         <Button className="w-full" variant="outline" asChild>
           <Link href="/login" onClick={onClose}>
-            Login
+            Iniciar sesión
           </Link>
         </Button>
         <Button className="w-full" asChild>
           <Link href="/register" onClick={onClose}>
-            Daftar
+            Registrarse
           </Link>
         </Button>
       </div>
@@ -360,7 +360,7 @@ function MobileProfileMenu({
 
   return (
     <div className="flex flex-col space-y-3">
-      {user?.role === "ADMIN" && (
+      {user?.rol=== "ADMIN" && (
         <>
           <Link
             href="/admin/dashboard"
@@ -374,14 +374,14 @@ function MobileProfileMenu({
             className="hover:text-primary transition-colors"
             onClick={onClose}
           >
-            Kelola User
+            Gestionar Usuarios
           </Link>
           <Link
-            href="/admin/petugas"
+            href="/admin/operarios"
             className="hover:text-primary transition-colors"
             onClick={onClose}
           >
-            Manajemen Petugas
+            Gestión de Operarios
           </Link>
           <Link
             href="/admin/update"
@@ -393,10 +393,10 @@ function MobileProfileMenu({
         </>
       )}
 
-      {user?.role === "PETUGAS" && (
+      {user?.rol === "OPERARIO" && (
         <>
           <Link
-            href="/petugas/dashboard"
+            href="/operarios/dashboard"
             className="hover:text-primary transition-colors"
             onClick={onClose}
           >
@@ -407,12 +407,12 @@ function MobileProfileMenu({
             className="hover:text-primary transition-colors"
             onClick={onClose}
           >
-            Verifikasi Setoran
+            Verificación de Depósito
           </Link>
         </>
       )}
 
-      {user?.role === "USER" && (
+      {user?.rol=== "USUARIO" && (
         <>
           <Link
             href="/dashboard"
@@ -426,30 +426,29 @@ function MobileProfileMenu({
             className="hover:text-primary transition-colors"
             onClick={onClose}
           >
-            Setor Sampah
+           Depositar Basura
           </Link>
         </>
       )}
       <Dialog>
         <DialogTrigger asChild>
           <Button variant="destructive" className="w-full cursor-pointer">
-            Keluar
+            Cerrar sesión
           </Button>
         </DialogTrigger>
 
         <DialogContent className="sm:max-w-[400px]">
           <DialogHeader>
-            <DialogTitle>Keluar dari akun?</DialogTitle>
+            <DialogTitle>¿Salir de la cuenta?</DialogTitle>
             <DialogDescription>
-              Apakah kamu yakin ingin keluar? Kamu harus login lagi untuk
-              mengakses dashboard.
+              ¿Estás seguro de que deseas cerrar sesión? Deberás iniciar sesión nuevamente para acceder al panel.
             </DialogDescription>
           </DialogHeader>
 
           <DialogFooter className="pt-4">
             <DialogClose asChild>
               <Button variant="outline" className="cursor-pointer">
-                Batal
+                Cancelar
               </Button>
             </DialogClose>
             <Button
@@ -457,7 +456,7 @@ function MobileProfileMenu({
               onClick={onLogout}
               className="cursor-pointer"
             >
-              Ya, Keluar
+              Sí, salir
             </Button>
           </DialogFooter>
         </DialogContent>

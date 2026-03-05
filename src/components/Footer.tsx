@@ -1,10 +1,10 @@
 import * as React from "react";
 
 import Link from "next/link";
-import { Instagram, Twitter } from "lucide-react";
+import { Instagram, Twitter,LucideMessageCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import GreenPayIcon from "./icons/GreenPay";
+import GreenPayIcon from "./icons/RenovaRed";
 
 export default function Footer() {
   return (
@@ -21,21 +21,21 @@ export default function Footer() {
             </Link>
           </h1>
           <p className="text-muted-foreground text-sm">
-            Platform digital tukar sampah jadi saldo. Bersih lingkungannya, cuan
-            kantongnya.
+            Plataforma digital para intercambiar basura por saldo. Limpia el ambiente, gana puntos
+            y contribuye a una economía circular. ¡Únete a la revolución verde hoy!
           </p>
         </div>
 
         {/* Navigation */}
         <div className="space-y-3">
-          <h3 className="text-foreground font-semibold">Navigasi</h3>
+          <h3 className="text-foreground font-semibold">Navegación</h3>
           <ul className="text-muted-foreground space-y-2 text-sm">
             <li>
               <Link
                 className="hover:text-primary transition-colors duration-300"
                 href="/"
               >
-                Beranda
+                Inicio
               </Link>
             </li>
             <li>
@@ -43,7 +43,7 @@ export default function Footer() {
                 className="hover:text-primary transition-colors duration-300"
                 href="/how-it-works"
               >
-                Cara Kerja
+                Cómo Funciona
               </Link>
             </li>
             <li>
@@ -51,7 +51,7 @@ export default function Footer() {
                 className="hover:text-primary transition-colors duration-300"
                 href="/leaderboard"
               >
-                Leaderboard
+                Clasificación
               </Link>
             </li>
             <li>
@@ -59,7 +59,7 @@ export default function Footer() {
                 className="hover:text-primary transition-colors duration-300"
                 href="/about"
               >
-                Tentang Kami
+                Sobre Nosotros
               </Link>
             </li>
           </ul>
@@ -67,8 +67,8 @@ export default function Footer() {
 
         {/* Contact & Social Media */}
         <div>
-          <h3 className="text-foreground mb-3 font-semibold">Kontak</h3>
-          <p className="text-muted-foreground text-sm">support@greenpay.id</p>
+          <h3 className="text-foreground mb-3 font-semibold">Contacto</h3>
+          <p className="text-muted-foreground text-sm">economiacircular@gmail.com</p>
           <div className="mt-4 flex gap-3">
             <Button variant="outline" size="icon" asChild>
               <Link
@@ -88,13 +88,22 @@ export default function Footer() {
                 <Twitter className="text-foreground h-4 w-4" />
               </Link>
             </Button>
+              <Button variant="outline" size="icon" asChild>
+              <Link
+                href="https://wa.me/+5493513729188"
+                target="_blank"
+                aria-label="WhatsApp"
+              >
+                <LucideMessageCircle className="text-foreground h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
       </div>
 
       {/* Copyright */}
       <div className="text-muted-foreground border-t py-4 text-center text-xs">
-        © {new Date().getFullYear()} GreenPay. All rights reserved.
+        © {new Date().getFullYear()} fabiancgonzalez. Todos los derechos reservados.
       </div>
     </footer>
   );

@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Upload, RotateCw, Camera, Square, X } from "lucide-react";
 import { fetcher } from "@/lib/fetcher";
 import { toast } from "sonner";
-import { TrashVerifyData } from "@/types";
+import { DatosVerificacionBasura } from "@/types";
 import { useQRActions } from "@/stores/qr-store";
 import { useRouter } from "next/navigation";
 import Footer from "@/components/Footer";
@@ -21,7 +21,7 @@ import Image from "next/image";
 
 type TabType = "camera" | "upload";
 
-export default withAuth(TrashVerifyPage, undefined, ["PETUGAS"]);
+export default withAuth(TrashVerifyPage, undefined, ["OPERARIO"]);
 
 function TrashVerifyPage() {
   const [selectedDeviceId, setSelectedDeviceId] = useState<string | null>(null);
@@ -59,17 +59,17 @@ function TrashVerifyPage() {
       const decoded = decoder<{ p: string; s: string }>(encoded);
       const finalData = { payloadId: decoded.p, signature: decoded.s };
 
-      const { data } = await fetcher<TrashVerifyData>({
+      const { datos } = await fetcher<DatosVerificacionBasura>({
         url: "/api/trash/verify",
         data: finalData,
         method: "post",
         config: { withCredentials: true },
       });
 
-      if (!data) throw new Error("Data verifikasi tidak ditemukan");
+      if (!datos) throw new Error("Datos de verificación no encontrados");
 
-      setQRData(data);
-      toast.success("Verifikasi berhasil");
+      setQRData(datos as any);
+      toast.success("Verificación exitosa");
 
       setTimeout(() => {
         resetToInitialState();
@@ -77,8 +77,8 @@ function TrashVerifyPage() {
 
       router.push("/trash/submit");
     } catch (error) {
-      console.error("trash Verify error:", error);
-      toast.error((error as Error).message || "Terjadi kesalahan");
+      console.error("verificar error basura:", error);
+      toast.error((error as Error).message || "Ocurrió un error");
       setTimeout(() => {
         resetToInitialState();
       }, 1000);
@@ -110,7 +110,7 @@ function TrashVerifyPage() {
       try {
         stream = await navigator.mediaDevices.getUserMedia(constraints);
       } catch (error) {
-        console.warn("Exact deviceId failed, retry without exact:", error);
+        console.warn("El dispositivo exacto no está disponible, reintentando :", error);
 
         constraints = {
           video: {
@@ -130,8 +130,8 @@ function TrashVerifyPage() {
         };
       }
     } catch (error) {
-      console.error("Camera start error:", error);
-      toast.error(`Tidak dapat mengakses kamera: ${(error as Error).message}`);
+      console.error("Error al iniciar la cámara:", error);
+      toast.error(`No se puede acceder a la cámara: ${(error as Error).message}`);
 
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
@@ -142,8 +142,8 @@ function TrashVerifyPage() {
           setCameraActive(true);
         }
       } catch (fallbackError) {
-        console.error("Fallback camera error:", fallbackError);
-        toast.error("Tidak dapat mengakses kamera apapun.");
+        console.error("Error de cámara de respaldo:", fallbackError);
+        toast.error("No se puede acceder a ninguna cámara.");
       }
     }
   };
@@ -242,17 +242,17 @@ function TrashVerifyPage() {
           });
         } else {
           setScanning(false);
-          toast.error("Gagal membaca QR code dari gambar.");
+          toast.error("No se puede leer el código QR de la imagen.");
         }
       } catch {
         setScanning(false);
-        toast.error("Gagal membaca QR code dari gambar.");
+        toast.error("No se puede leer el código QR de la imagen.");
       }
     };
 
     img.onerror = () => {
       setScanning(false);
-      toast.error("Gagal memuat gambar.");
+      toast.error("Error al cargar la imagen.");
       URL.revokeObjectURL(imageUrl);
       setUploadedImage(null);
     };
@@ -309,9 +309,9 @@ function TrashVerifyPage() {
           });
       })
       .catch((error) => {
-        console.error("Camera permission error:", error);
+        console.error("Error de permiso de cámara:", error);
         toast.error(
-          "Tidak dapat mengakses kamera. Pastikan izin kamera telah diberikan.",
+          "No se puede acceder a la cámara. Asegúrate de haber otorgado permiso a la cámara.",
         );
       });
 
@@ -351,9 +351,9 @@ function TrashVerifyPage() {
   };
 
   const getCameraButtonText = () => {
-    if (!cameraActive) return "Mulai Kamera";
-    if (scanning) return "Stop Scan";
-    return "Mulai Scan";
+    if (!cameraActive) return "Iniciar cámara";
+    if (scanning) return "Detener escaneo";
+    return "Iniciar escaneo";
   };
 
   const getCameraButtonIcon = () => {
@@ -367,7 +367,7 @@ function TrashVerifyPage() {
       <section className="flex min-h-screen w-full items-center justify-center">
         <Card className="w-full max-w-md p-6">
           <h1 className="mb-4 text-xl font-semibold">
-            Verifikasi QR Code Setor Sampah
+            Verificación de código QR de depósito de basura
           </h1>
 
           {/* Tab Navigation */}
@@ -381,7 +381,7 @@ function TrashVerifyPage() {
                   : "text-gray-600 hover:text-gray-900",
               )}
             >
-              <Camera className="mr-2 inline-block h-4 w-4" /> Kamera
+              <Camera className="mr-2 inline-block h-4 w-4" /> Cámara
             </button>
             <button
               onClick={() => handleTabChange("upload")}
@@ -392,7 +392,7 @@ function TrashVerifyPage() {
                   : "text-gray-600 hover:text-gray-900",
               )}
             >
-              <Upload className="mr-2 inline-block h-4 w-4" /> Upload
+              <Upload className="mr-2 inline-block h-4 w-4" /> Subir
             </button>
           </div>
 
@@ -414,7 +414,7 @@ function TrashVerifyPage() {
                   <button
                     onClick={toggleCamera}
                     className="absolute top-2 right-2 z-10 rounded-full bg-black/50 p-2 text-white hover:bg-black/70"
-                    title="Ganti Kamera"
+                    title="Cambiar cámara"
                   >
                     <RotateCw className="h-5 w-5" />
                   </button>
@@ -425,7 +425,7 @@ function TrashVerifyPage() {
                     <div className="text-center">
                       <Camera className="mx-auto mb-2 h-12 w-12 text-gray-400" />
                       <p className="text-gray-500">
-                        {'Klik "Mulai Kamera" untuk memulai'}
+                        {'Haz clic en "Iniciar cámara" para comenzar'}
                       </p>
                     </div>
                   </div>
@@ -454,7 +454,7 @@ function TrashVerifyPage() {
                   <div className="absolute inset-0 flex w-full items-center justify-center bg-gray-200">
                     <div className="text-center">
                       <Upload className="mx-auto mb-2 h-12 w-12 text-gray-400" />
-                      <p className="text-gray-500">Pilih gambar QR code</p>
+                      <p className="text-gray-500">Selecciona imagen de código QR</p>
                     </div>
                   </div>
                 )}
@@ -465,7 +465,7 @@ function TrashVerifyPage() {
               <div className="bg-opacity-50 text-foreground absolute inset-0 flex w-full items-center justify-center bg-black/70">
                 <div className="text-center">
                   <div className="mx-auto mb-2 h-8 w-8 animate-spin rounded-full border-b-2 border-white"></div>
-                  <p>{isPending ? "Memproses..." : "Memindai..."}</p>
+                  <p>{isPending ? "Procesando..." : "Escaneando..."}</p>
                 </div>
               </div>
             )}
@@ -493,7 +493,7 @@ function TrashVerifyPage() {
                   variant="outline"
                   className="flex-1"
                 >
-                  <X className="mr-2 h-4 w-4" /> Hapus Gambar
+                  <X className="mr-2 h-4 w-4" /> Eliminar imagen
                 </Button>
               ) : (
                 <Button
@@ -502,7 +502,7 @@ function TrashVerifyPage() {
                   className="flex-1 cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]"
                 >
                   <label className="flex items-center gap-2">
-                    <Upload className="h-4 w-4" /> Pilih Gambar QR
+                    <Upload className="h-4 w-4" /> Selecciona imagen QR
                     <input
                       type="file"
                       accept="image/*"

@@ -11,7 +11,7 @@ export async function PUT(req: NextRequest) {
     if (!token) return response(401, "Unauthorized");
 
     const session = verifyToken(token);
-    if (!session) return response(401, "Invalid token");
+    if (!session) return response(401, "Token inválido");
 
     const data = await req.json();
 
@@ -24,19 +24,19 @@ export async function PUT(req: NextRequest) {
 
     const { name, email } = validated.data;
 
-    // Cek apakah email ingin diubah
+    // Check if email is being updated and if it already exists for another user
     if (email) {
-      const isEmailExist = await db.user.count({
+      const isEmailExist = await db.usuario.count({
         where: {
           email,
           NOT: { id: session.id },
         },
       });
 
-      if (isEmailExist) return response(400, "Email sudah terdaftar");
+      if (isEmailExist) return response(400, "El correo electrónico ya está registrado");
     }
 
-    await db.user.update({
+    await db.usuario.update({
       where: { id: session.id },
       data: {
         ...(name && { name }),
@@ -44,7 +44,7 @@ export async function PUT(req: NextRequest) {
       },
     });
 
-    return response(200, "Profil berhasil diupdate");
+    return response(200, "Perfil usuario actualizado");
   } catch (err) {
     console.error(`Error updating user : ${(err as Error).message}`);
     return response(500, "Server error");

@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     const sessionUser = await getUserFromSession();
 
     if (!sessionUser || sessionUser.role !== "USER") {
-      return response(401, "Hanya user yang dapat mengakses endpoint ini");
+      return response(401, "Solo usuarios pueden acceder a este endpoint");
     }
 
     const data = await req.json();
@@ -58,6 +58,6 @@ export async function POST(req: NextRequest) {
     });
   } catch (error) {
     console.error("Error generate Transaction:", error);
-    return response(500, "Terjadi kesalahan saat membuat QR");
+    return response(500, "Ocurrió un error al crear el QR");
   }
 }

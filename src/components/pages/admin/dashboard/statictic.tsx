@@ -19,14 +19,14 @@ export default function Statistic({
             </div>
             <div className="space-y-1">
               <h4 className="text-primary text-xl font-semibold">
-                {analytics?.totalUser}
+                {analytics?.totalUsuarios}
               </h4>
-              <p className="text-muted-foreground text-sm">Total User</p>
+              <p className="text-muted-foreground text-sm">Total Usuario</p>
             </div>
           </div>
         </Card>
       </Link>
-      <Link href="/admin/petugas">
+      <Link href="/admin/operarios">
         <Card className="hover:border-primary p-6 transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
           <div className="flex gap-6">
             <div className="flex items-center justify-center">
@@ -34,9 +34,9 @@ export default function Statistic({
             </div>
             <div className="space-y-1">
               <h4 className="text-primary text-xl font-semibold">
-                {analytics?.totalPetugas}
+                {analytics?.totalOperarios}
               </h4>
-              <p className="text-muted-foreground text-sm">Total Petugas</p>
+              <p className="text-muted-foreground text-sm">Total Operarios</p>
             </div>
           </div>
         </Card>
@@ -48,12 +48,12 @@ export default function Statistic({
           </div>
           <div className="space-y-1">
             <h4 className="text-primary text-xl font-semibold">
-              {analytics?.totalSampah.reduce(
+              {analytics?.totalBasura.reduce(
                 (acc, item) => acc + item.total,
                 0,
               )}
             </h4>
-            <p className="text-muted-foreground text-sm">Total Sampah (Kg)</p>
+            <p className="text-muted-foreground text-sm">Total Basura (Kg)</p>
           </div>
         </div>
       </Card>
@@ -64,9 +64,9 @@ export default function Statistic({
           </div>
           <div className="space-y-1">
             <h4 className="text-primary text-xl font-semibold">
-              {analytics?.totalTransaksi}
+              {analytics?.totalTransacciones}
             </h4>
-            <p className="text-muted-foreground text-sm">Total Transaksi</p>
+            <p className="text-muted-foreground text-sm">Total Transacciones</p>
           </div>
         </div>
       </Card>

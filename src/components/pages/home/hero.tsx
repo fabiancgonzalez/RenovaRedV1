@@ -14,12 +14,12 @@ export default function HeroSection() {
       <div className="space-y-3">
         <div className="space-y-1">
           <h1 className="text-4xl font-bold md:text-5xl">
-            Tukarkan Sampahmu, Dapatkan <br />
+            Intercambia tu basura, obtén <br />
             <span className="text-primary">Saldo Digital!</span>
           </h1>
           <p className="text-muted-foreground max-w-md text-sm">
-            GreenPay bikin sampahmu lebih bernilai. Kumpulkan, tukar, dan pantau
-            saldo digitalmu langsung dari smartphone.
+           RenovaRed  hace que tu basura valga más. Recoge, intercambia y supervisa
+            tu saldo digital directamente desde tu smartphone.
           </p>
         </div>
         <Button
@@ -27,7 +27,7 @@ export default function HeroSection() {
           className="relative cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]"
           asChild
         >
-          <Link href="/register"> Mulai Sekarang</Link>
+          <Link href="/register"> Empieza ahora</Link>
         </Button>
       </div>
 

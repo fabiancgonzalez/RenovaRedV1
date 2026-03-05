@@ -27,28 +27,28 @@ export async function POST(req: NextRequest) {
     if (oldPassword === newPassword)
       return response(
         400,
-        "Password baru tidak boleh sama dengan password lama",
+        "La nueva contraseña no puede ser igual a la anterior",
       );
 
-    const user = await db.user.findUnique({
+    const user = await db.usuario.findUnique({
       where: { id: session.id },
     });
 
-    if (!user) return response(404, "User tidak ditemukan");
+    if (!user) return response(404, "usuario no encontrado");
 
-    const isMatch = await bcrypt.compare(oldPassword, user.password);
-    if (!isMatch) return response(400, "Password lama salah");
+    const isMatch = await bcrypt.compare(oldPassword, user.contrasena);
+    if (!isMatch) return response(400, "La contraseña antigua es incorrecta");
 
     const hashed = await bcrypt.hash(newPassword, 12);
 
-    await db.user.update({
+    await db.usuario.update({
       where: { id: user.id },
-      data: { password: hashed },
+      data: { contrasena: hashed },
     });
 
-    return response(200, "Password berhasil diperbarui");
+    return response(200, "La contraseña se ha actualizado correctamente");
   } catch (err) {
     console.error(err);
-    return response(500, "Terjadi kesalahan server");
+    return response(500, "Ocurrió un error en el servidor");
   }
 }

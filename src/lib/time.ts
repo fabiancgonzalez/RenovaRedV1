@@ -3,19 +3,11 @@ export type FormattedDuration = {
   hours: number;
   minutes: number;
   seconds: number;
-  /**
-   * Human readable string
-   * e.g. "1 hari 02:03:04" atau "02:03:04" depending on options
-   */
+
   formatted: string;
 };
 
-/**
- * Options:
- * - padHours: jika true, jam akan selalu punya 2 digit ketika tampil (mis. 02)
- * - alwaysShowDays: jika false dan days === 0, bagian hari dihilangkan
- * - shortLabels: gunakan label singkat (h, m, s) atau panjang (hari)
- */
+
 export function formatSeconds(
   totalSeconds: number,
   options?: {
@@ -30,7 +22,7 @@ export function formatSeconds(
     shortLabels = false,
   } = options ?? {};
 
-  // Pastikan integer dan tidak negatif
+  // Asegúrate de que sea entero y no negativo
   let secs = Math.max(0, Math.floor(totalSeconds));
 
   const days = Math.floor(secs / 86400);

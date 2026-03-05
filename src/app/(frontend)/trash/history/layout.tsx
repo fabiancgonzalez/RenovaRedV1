@@ -1,16 +1,16 @@
 import React from "react";
 
 export const metadata = {
-  title: "Histori Setor Sampah | GreenPay",
+  title: "Historial de depósitos de basura | GreenPay",
   description:
-    "Lihat riwayat setor sampah Anda di GreenPay. Pantau jumlah sampah yang disetorkan dan saldo digital yang diperoleh.",
+    "Ve el historial de tus depósitos de basura en GreenPay. Monitorea la cantidad de basura depositada y el saldo digital obtenido.",
   alternates: {
     canonical: `${process.env.APP_URL}/trash/history`,
   },
   openGraph: {
-    title: "Histori Setor Sampah | GreenPay",
+    title: "Historial de depósitos de basura | GreenPay",
     description:
-      "Pantau histori setor sampah Anda di GreenPay. Cek total sampah dan saldo digital yang berhasil dikumpulkan.",
+      "Monitorea el historial de tus depósitos de basura en GreenPay. Consulta la basura total y el saldo digital acumulado.",
     url: `${process.env.APP_URL}/trash/history`,
     siteName: "GreenPay",
     type: "website",

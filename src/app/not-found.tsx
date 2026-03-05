@@ -12,9 +12,9 @@ export default function NotFound() {
           <h1 className="text-primary text-6xl font-bold">404</h1>
 
           {/* Message */}
-          <h2 className="text-2xl font-semibold">Halaman Tidak Ditemukan</h2>
+          <h2 className="text-2xl font-semibold">Página no encontrada</h2>
           <p className="text-muted-foreground max-w-md text-sm">
-            Maaf, halaman yang Anda cari tidak tersedia atau telah dipindahkan.
+            Lo siento, la página que buscas no está disponible o ha sido movida.
           </p>
         </div>
         {/* Back to Home */}
@@ -22,7 +22,7 @@ export default function NotFound() {
         <Button asChild className="flex items-center gap-2">
           <Link href="/">
             <ChevronLeft className="h-4 w-4" />
-            Kembali ke Beranda
+            Volver al inicio
           </Link>
         </Button>
       </div>

@@ -169,13 +169,13 @@ function TrashDepositPage() {
             };
 
             setQrData(encoder(data));
-            toast.success("QR Code berhasil dibuat");
+            toast.success("QR Code creado con éxito");
 
             setStep(3);
           }
         } catch (error) {
           console.error("Prepare trash error:", error);
-          toast.error((error as Error).message || "Terjadi kesalahan");
+          toast.error((error as Error).message || "Ocurrió un error");
         }
       });
     }
@@ -187,7 +187,7 @@ function TrashDepositPage() {
     for (const t of trashTypes) {
       if (!usedTypes.includes(t.value)) return t.value;
     }
-    return null; // semua sudah dipakai
+    return null; // todos ya están usados
   };
 
   return (
@@ -195,7 +195,7 @@ function TrashDepositPage() {
       <section className="flex min-h-screen w-full items-center justify-center">
         <Card className="mx-auto max-w-2xl min-w-96 space-y-6 overflow-hidden p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">Setor Sampah</h2>
+            <h2 className="text-xl font-semibold">Depositar basura</h2>
           </div>
 
           <Separator />
@@ -373,7 +373,7 @@ function TrashDepositPage() {
               </div>
 
               <p className="text-muted-foreground grid text-sm">
-                Tunjukkan QR Code ini ke petugas.
+                Tunjukkan QR Code ini ke operarios.
                 <span className="text-xs">
                   {timeLeft > 0 ? (
                     <>

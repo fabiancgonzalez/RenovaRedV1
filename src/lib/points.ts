@@ -1,9 +1,9 @@
 import { POINTS_PER_KG, POINTS_TO_RUPIAH } from "@/constants";
-import { TrashType } from "@/generated/prisma/client";
+import { TipoBasura } from "@/generated/prisma/client";
 
 // Helper function untuk hitung points
 export function calculatePoints(
-  trashType: TrashType,
+  trashType: TipoBasura,
   weightKg: number,
 ): number {
   const pointsPerKg = POINTS_PER_KG[trashType];

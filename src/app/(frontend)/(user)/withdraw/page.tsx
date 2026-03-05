@@ -14,17 +14,17 @@ export default function WithdrawPage() {
           <h1 className="text-primary text-6xl font-bold">404</h1>
 
           {/* Message */}
-          <h2 className="text-2xl font-semibold">Fitur Belum Tersedia</h2>
+       <h2 className="text-2xl font-semibold">Función No Disponible</h2>
           <p className="text-muted-foreground max-w-md text-sm">
-            Halaman ini masih dalam tahap pengembangan.
+            Esta página está aún en desarrollo.
           </p>
         </div>
 
-        {/* Back to Home */}
+        {/* Volver al Inicio */}
         <Button asChild className="flex items-center gap-2">
           <Link href="/dashboard">
             <ChevronLeft className="h-4 w-4" />
-            Kembali ke Dashboard
+            Volver al Dashboard
           </Link>
         </Button>
       </section>

@@ -9,10 +9,10 @@ import bcrypt from "bcryptjs";
 
 export async function GET(request: Request) {
   try {
-    const user = await getUserFromSession();
+    const usuario = await getUserFromSession();
 
-    if (!user || user.role !== "ADMIN") {
-      return response(401, "Tidak memiliki akses");
+    if (!usuario || usuario.role !== "ADMIN") {
+      return response(401, "No tienes acceso");
     }
 
     const { searchParams } = new URL(request.url);
@@ -24,7 +24,7 @@ export async function GET(request: Request) {
     );
     const offset = (page - 1) * limit;
 
-    let petugas;
+    let usuarios;
     let total;
 
     if (q) {
@@ -40,13 +40,13 @@ export async function GET(request: Request) {
       const values = [...keywords];
 
       // Query data
-      petugas = await db.$queryRawUnsafe(
+      usuarios = await db.$queryRawUnsafe(
         `
-        SELECT id, name, email, "createdAt"
+        SELECT id, nombre, email, "creadoEn"
         FROM "User"
-        WHERE role = 'PETUGAS'
+        WHERE role = 'USUARIO'
         AND ${conditions}
-        ORDER BY "createdAt" DESC
+        ORDER BY "creadoEn" DESC
         LIMIT ${limit} OFFSET ${offset}
       `,
         ...values,
@@ -57,7 +57,7 @@ export async function GET(request: Request) {
         `
         SELECT COUNT(*) as count
         FROM "User"
-        WHERE role = 'PETUGAS'
+        WHERE role = 'USUARIO'
         AND ${conditions}
       `,
         ...values,
@@ -65,39 +65,39 @@ export async function GET(request: Request) {
 
       total = Number(totalResult[0].count);
     } else {
-      const [petugasResult, totalResult] = await Promise.all([
-        db.user.findMany({
-          where: { role: "PETUGAS" },
+      const [usuariosResult, totalResult] = await Promise.all([
+        db.usuario.findMany({
+          where: { rol: "USUARIO" },
           select: {
             id: true,
-            name: true,
+            nombre: true,
             email: true,
-            createdAt: true,
+            creadoEn: true,
           },
-          orderBy: { createdAt: "desc" },
+          orderBy: { creadoEn: "desc" },
           skip: offset,
           take: limit,
         }),
-        db.user.count({ where: { role: "PETUGAS" } }),
+        db.usuario.count({ where: { rol: "USUARIO" } }),
       ]);
 
-      petugas = petugasResult;
+      usuarios = usuariosResult;
       total = totalResult;
     }
 
-    return response(200, petugas, {
+    return response(200, usuarios, {
       page,
       limit,
       total,
       totalPages: Math.ceil(total / limit) || 1,
     });
   } catch (error) {
-    console.error("Error in admin/petugas GET:", error);
+    console.error("Error in admin/usuario GET:", error);
 
     const errorMessage =
       APP_ENV === "development"
         ? `Database error: ${error instanceof Error ? error.message : "Unknown error"}`
-        : "Terjadi kesalahan saat mengambil data petugas";
+        : "Ocurrió un error al obtener los datos del usuario";
 
     return response(500, errorMessage);
   }
@@ -120,36 +120,36 @@ export async function POST(req: NextRequest) {
 
     const { name, email, password } = validated.data;
 
-    const isUserExist = await db.user.findUnique({
+    const isUserExist = await db.usuario.findUnique({
       where: { email: email.toLowerCase() },
     });
 
-    if (isUserExist) return response(400, "Pengguna sudah terdaftar");
+    if (isUserExist) return response(400, "El usuario ya está registrado");
 
     const SALT_ROUNDS = 12;
     const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
 
-    // Buat akun PETUGAS
-    const newUser = await db.user.create({
+    // Crear cuenta de USUARIO
+    const newUser = await db.usuario.create({
       data: {
-        name: name.trim(),
+        nombre: name.trim(),
         email: email.toLowerCase(),
-        password: hashedPassword,
-        role: "PETUGAS",
-        points: 0,
+        contrasena: hashedPassword,
+        rol: "USUARIO",
+        puntos: 0,
       },
       select: {
         id: true,
-        name: true,
+        nombre: true,
         email: true,
-        role: true,
-        createdAt: true,
+        rol: true,
+        creadoEn: true,
       },
     });
 
     return response(201, newUser);
   } catch (err) {
     console.error(`error : ${(err as Error).message}`);
-    return response(500, "Terjadi kesalahan");
+    return response(500, "Ocurrió un error al crear el usuario");
   }
 }

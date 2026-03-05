@@ -1,9 +1,9 @@
 import React from "react";
 
 export const metadata = {
-  title: "Dashboard | GreenPay",
+  title: "Dashboard | RENOVARED",
   description:
-    "Pantau saldo, riwayat transaksi, dan progress penukaran sampah Anda.",
+    "Monitorea tu saldo, historial de transacciones y progreso de intercambio de basura.",
   alternates: {
     canonical: `${process.env.APP_URL}/dashboard`,
   },

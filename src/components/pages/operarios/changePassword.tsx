@@ -57,7 +57,7 @@ export default function ChangePasswordDialog() {
           },
         });
 
-        toast.success("Password berhasil diubah, Silahkan login ulang");
+        toast.success("Contraseña cambiada con éxito, por favor inicia sesión nuevamente");
         form.reset();
 
         // logout
@@ -70,7 +70,7 @@ export default function ChangePasswordDialog() {
         router.push("/login");
       } catch (error) {
         console.error("change password error:", error);
-        toast.error((error as Error).message || "Terjadi kesalahan");
+        toast.error((error as Error).message || "Ocurrió un error");
       }
     });
   }
@@ -79,12 +79,12 @@ export default function ChangePasswordDialog() {
     <Dialog>
       <DialogTrigger asChild>
         <Button className="cursor-pointer" variant="outline">
-          Ganti Password
+          Cambiar contraseña
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Ganti Password</DialogTitle>
+          <DialogTitle>Cambiar contraseña</DialogTitle>
         </DialogHeader>
 
         <Form {...form}>
@@ -94,7 +94,7 @@ export default function ChangePasswordDialog() {
               name="oldPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password Lama</FormLabel>
+                  <FormLabel>Contraseña antigua</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                   </FormControl>
@@ -107,7 +107,7 @@ export default function ChangePasswordDialog() {
               name="newPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password Baru</FormLabel>
+                  <FormLabel>Nueva contraseña</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                   </FormControl>
@@ -120,7 +120,7 @@ export default function ChangePasswordDialog() {
               name="confirmNewPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Konfirmasi Password Baru</FormLabel>
+                  <FormLabel>Confirmar nueva contraseña</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                   </FormControl>
@@ -134,7 +134,7 @@ export default function ChangePasswordDialog() {
               className="relative w-full cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]"
               disabled={isPending}
             >
-              {isPending ? "Mengubah..." : "Simpan"}
+              {isPending ? "Cambiando..." : "Guardar"}
             </Button>
           </form>
         </Form>

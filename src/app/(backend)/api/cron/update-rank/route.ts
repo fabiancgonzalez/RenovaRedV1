@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
       if (!sessionUser || sessionUser.role !== "ADMIN") {
         return response(
           401,
-          "Unauthorized: Anda bukan admin atau API key salah",
+          "Unauthorized: No eres admin o la clave API es incorrecta",
         );
       }
     }
@@ -38,6 +38,6 @@ export async function POST(req: NextRequest) {
     return response(200);
   } catch (error) {
     console.error("Error updating rank:", (error as Error).message);
-    return response(500, "Terjadi kesalahan saat update ranking");
+    return response(500, "Ocurrió un error al actualizar el ranking");
   }
 }

@@ -4,32 +4,31 @@ export const registerSchema = z
   .object({
     name: z
       .string()
-      .min(2, "Nama minimal 2 karakter")
-      .max(50, "Nama maksimal 50 karakter"),
-    email: z.email("Format email tidak valid"),
+      .min(2, "Nombre mínimo 2 caracteres")
+      .max(50, "Nombre máximo 50 caracteres"),
+    email: z.email("Formato de correo electrónico no válido"),
     password: z
       .string()
-      .min(6, "Password minimal 6 karakter")
-      .max(100, "Password terlalu panjang"),
+      .min(6, "Contraseña mínima 6 caracteres")
+      .max(100, "Contraseña demasiado larga"),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "Konfirmasi password tidak cocok",
-    path: ["confirmPassword"],
+    message: "La confirmación de contraseña no coincide",
   });
 
 export const loginSchema = z.object({
-  email: z.email("Format email tidak valid"),
-  password: z.string().min(1, "Password tidak boleh kosong"),
+  email: z.email("Formato de correo electrónico no válido"),
+  password: z.string().min(1, "La contraseña no puede estar vacía"),
 });
 
 export const changePasswordSchema = z
   .object({
-    oldPassword: z.string().min(6, "Password lama wajib diisi"),
-    newPassword: z.string().min(6, "Password baru minimal 6 karakter"),
+    oldPassword: z.string().min(6, "La contraseña antigua es obligatoria"),
+    newPassword: z.string().min(6, "Nueva contraseña mínimo 6 caracteres"),
     confirmNewPassword: z.string(),
   })
   .refine((data) => data.newPassword === data.confirmNewPassword, {
-    message: "Konfirmasi password baru tidak cocok",
+    message: "La confirmación de la nueva contraseña no coincide",
     path: ["confirmNewPassword"],
   });

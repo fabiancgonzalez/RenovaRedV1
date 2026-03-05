@@ -12,8 +12,8 @@ export async function POST(req: NextRequest) {
   try {
     const sessionUser = await getUserFromSession();
 
-    if (!sessionUser || sessionUser.role !== "PETUGAS") {
-      return response(403, "Hanya petugas yang dapat menyerahkan transaksi");
+    if (!sessionUser || sessionUser.role !== "operarios") {
+      return response(403, "Hanya operarios yang dapat menyerahkan transaksi");
     }
 
     const data = await req.json();
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
 
     // Validasi signature
     const isValid = verifySignature(payloadId, signature);
-    if (!isValid) return response(400, "signature tidak valid");
+    if (!isValid) return response(400, "firma inválida");
 
     // Cek apakah QR code sudah digunakan
     const existing = await db.trashDeposit.findFirst({ where: { signature } });
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     const transaction = await db.trashDeposit.create({
       data: {
         userId: userId,
-        petugasId: sessionUser.id,
+        operariosId: sessionUser.id,
         signature,
         status: status as Status,
         items: {
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
       },
       include: {
         items: true,
-        petugas: { select: { id: true, name: true } },
+        operarios: { select: { id: true, name: true } },
       },
     });
 
@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
       status: transaction.status,
       createdAt: transaction.createdAt,
       signature: transaction.signature,
-      petugas: transaction.petugas,
+      operarios: transaction.operarios,
       items: transaction.items,
       totalPoints: points,
       totalWeight: weight,

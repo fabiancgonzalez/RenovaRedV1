@@ -9,18 +9,18 @@ import * as React from "react";
 const steps = [
   {
     icon: Trash2,
-    title: "Kumpulkan Sampah",
-    desc: "Kumpulkan sampah sesuai jenisnya dan pastikan sudah dipilah.",
+    title: "Recoge basura",
+    desc: "Recoge basura según su tipo y asegúrate de que esté separada.",
   },
   {
     icon: QrCode,
-    title: "Scan QR",
-    desc: "Datang ke mitra GreenPay, scan QR dan dapatkan saldo secara instan.",
+    title: "Escanear QR",
+    desc: "Ve a un socio de GreenPay, escanea el QR y obtén saldo al instante.",
   },
   {
     icon: ShoppingCart,
-    title: "Tarik atau Belanja",
-    desc: "Gunakan saldo untuk belanja digital atau tarik tunai dengan mudah.",
+    title: "Retirar o comprar",
+    desc: "Usa el saldo para compras digitales o retíralo en efectivo fácilmente.",
   },
 ];
 
@@ -30,11 +30,10 @@ export default function HowItWorks() {
       <section className="space-y-10">
         <div className="flex flex-col items-center justify-center space-y-2 text-center">
           <h1 className="text-4xl font-bold md:text-5xl">
-            Bagaimana Cara Kerjanya?
+            ¿Cómo funciona?
           </h1>
           <p className="text-muted-foreground max-w-md text-sm">
-            Ikuti 3 langkah mudah ini untuk menukar sampahmu menjadi saldo
-            digital.
+            Sigue estos 3 pasos sencillos para convertir tu basura en saldo digital.
           </p>
         </div>
 

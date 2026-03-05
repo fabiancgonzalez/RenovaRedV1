@@ -1,16 +1,16 @@
 import React from "react";
 
 export const metadata = {
-  title: "Submit Setoran Sampah | GreenPay",
+  title: "Enviar depósito de basura | GreenPay",
   description:
-    "Petugas dapat menginput dan submit setoran sampah warga dengan mudah melalui halaman Submit Setoran Sampah GreenPay.",
+    "Los agentes pueden introducir y enviar depósitos de basura de los ciudadanos fácilmente a través de la página Enviar depósito de basura de GreenPay.",
   alternates: {
     canonical: `${process.env.APP_URL}/trash/submit`,
   },
   openGraph: {
-    title: "Submit Setoran Sampah | GreenPay",
+    title: "Enviar depósito de basura | GreenPay",
     description:
-      "Memudahkan petugas dalam mencatat dan mengelola setoran sampah warga dengan fitur submit setoran yang praktis di GreenPay.",
+      "Facilita a los agentes registrar y gestionar los depósitos de basura de los ciudadanos con la función de enviar depósito práctica de GreenPay.",
     url: `${process.env.APP_URL}/trash/submit`,
     siteName: "GreenPay",
     type: "website",

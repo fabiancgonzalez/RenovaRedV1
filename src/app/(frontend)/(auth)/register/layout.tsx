@@ -1,8 +1,8 @@
 import React from "react";
 
 export const metadata = {
-  title: "Daftar | GreenPay",
-  description: "Buat akun GreenPay dan mulai ubah sampah jadi saldo.",
+  title: "Registrarse | GreenPay",
+  description: "Crea una cuenta GreenPay y comienza a convertir basura en saldo.",
   alternates: {
     canonical: `${process.env.APP_URL}/register`,
   },

@@ -46,7 +46,7 @@ export async function PUT(
   const sessionUser = await getUserFromSession();
 
   if (!sessionUser || sessionUser.role !== "ADMIN") {
-    return response(401, "Tidak memiliki akses");
+    return response(401, "No tienes acceso");
   }
 
   try {
@@ -72,9 +72,9 @@ export async function PUT(
 
     return response(200, updatedUser);
   } catch (error) {
-    console.error("Error saat update user:", error);
+    console.error("Error al actualizar usuario:", error);
 
-    return response(500, "Terjadi kesalahan pada server");
+    return response(500, "Ocurrió un error en el servidor");
   }
 }
 
@@ -94,19 +94,19 @@ export async function DELETE(
     const user = await db.user.findUnique({ where: { id } });
 
     if (!user) {
-      return response(404, "User tidak di temukan");
+      return response(404, "Usuario no encontrado");
     }
 
     if (user.role !== "USER") {
-      return response(403, "Hanya user dengan role: USER yang bisa dihapus");
+      return response(403, "Solo usuarios con rol: USER pueden ser eliminados");
     }
 
     await db.user.delete({ where: { id } });
 
-    return response(200, "User berhasil dihapus");
+    return response(200, "Usuario eliminado con éxito");
   } catch (error) {
     console.error("Error deleting user:", error);
 
-    return response(500, "Terjadi kesalahan saat menghapus user");
+    return response(500, "Ocurrió un error al eliminar el usuario");
   }
 }

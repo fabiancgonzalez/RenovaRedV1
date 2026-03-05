@@ -1,5 +1,5 @@
 import Link from "next/link";
-import GreenPayIcon from "./icons/GreenPay";
+import GreenPayIcon from "./icons/RenovaRed";
 import { Button } from "./ui/button";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -15,7 +15,7 @@ export default function SimpleNavbar({ backTo }: { backTo?: string }) {
         router.back();
       }
     } else {
-      router.push("/"); // fallback kalau user langsung buka halaman ini
+      router.push("/"); 
     }
   };
 
@@ -29,7 +29,7 @@ export default function SimpleNavbar({ backTo }: { backTo?: string }) {
         >
           <span className="flex items-center gap-1">
             <ChevronLeft className="h-4 w-4" />
-            <span>Kembali</span>
+            <span>Volver</span>
           </span>
         </Button>
       </div>
@@ -40,7 +40,7 @@ export default function SimpleNavbar({ backTo }: { backTo?: string }) {
           <Link href="/" className="flex items-center justify-center gap-x-1">
             <GreenPayIcon className="text-primary h-8 w-8" />
             <span>
-              <span className="text-primary">Green</span>Pay
+              <span className="text-primary">Renova</span>Red
             </span>
           </Link>
         </h1>

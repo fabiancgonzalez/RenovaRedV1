@@ -18,24 +18,24 @@ import {
 } from "recharts";
 
 interface Props {
-  data: AdminAnalyticData["transaksiStatus"] | undefined;
+  data: AdminAnalyticData["estadoTransacciones"] | undefined;
 }
 
 const COLORS = ["var(--primary)", "var(--destructive)"];
 
 export default function TransactionStatusChart({ data }: Props) {
   const chartData = [
-    { name: "Approved", value: data?.approved },
-    { name: "Rejected", value: data?.rejected },
+    { name: "Aprobadas", value: data?.aprobadas },
+    { name: "Rechazadas", value: data?.rechazadas },
   ];
 
   return (
     <Card className="hover:border-primary transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
       <CardHeader className="border-b pb-4">
         <CardTitle className="text-lg font-semibold">
-          Status Transaksi
+          Estado de Transacciones
         </CardTitle>
-        <CardDescription>Distribusi status transaksi saat ini</CardDescription>
+        <CardDescription>Distribución del estado de las transacciones actuales</CardDescription>
       </CardHeader>
 
       <CardContent className="px-4 pt-6 sm:px-6">

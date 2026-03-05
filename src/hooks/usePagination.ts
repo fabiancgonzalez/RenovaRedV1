@@ -4,7 +4,7 @@ import { useLoading } from "@/hooks/useLoading";
 import { toast } from "sonner";
 import { fetcher } from "@/lib/fetcher";
 import { buildUrlWithParams } from "@/lib/utils";
-import { Pagination } from "@/types";
+import { Paginacion } from "@/types";
 
 interface UsePaginationConfig {
   apiEndpoint: string;
@@ -15,7 +15,7 @@ interface UsePaginationConfig {
 
 interface UsePaginationReturn<T> {
   data: T | null | undefined;
-  pagination: Pagination;
+  pagination: Paginacion;
   currentPage: number;
   isLoading: boolean;
 
@@ -40,10 +40,10 @@ export function usePagination<T = unknown>(
   const currentPage = Number(searchParams.get(pageParamKey)) || defaultPage;
 
   const [data, setData] = React.useState<T | null | undefined>(null);
-  const [pagination, setPagination] = React.useState<Pagination>({
-    page: defaultPage,
-    totalPages: 1,
-    limit: 10,
+  const [pagination, setPagination] = React.useState<Paginacion>({
+    pagina: defaultPage,
+    totalPaginas: 1,
+    limite: 10,
     total: 0,
   });
   const [isLoading, setIsLoading] = React.useState(false);
@@ -57,12 +57,12 @@ export function usePagination<T = unknown>(
           config: { withCredentials: true },
         });
 
-        if (!response.success) throw new Error("Gagal memuat data");
+        if (!response.exito) throw new Error("Error al cargar datos");
 
-        return { data: response.data, pagination: response.pagination };
+        return { data: response.datos, pagination: response.paginacion };
       } catch (err) {
         toast.error(
-          (err as Error).message || "Terjadi kesalahan saat memuat data",
+          (err as Error).message || " Error al cargar datos",
         );
         return { data: null, pagination: null };
       }

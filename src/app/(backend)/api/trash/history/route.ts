@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
   try {
     const session = await getUserFromSession();
     if (!session) {
-      return response(401, "Anda tidak memiliki mengakses endpoint ini");
+      return response(401, "No tienes acceso a este endpoint");
     }
 
     const { searchParams } = new URL(req.url);
@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
 
     const whereClause = {
       ...(session.role === "USER" && { userId: session.id }),
-      ...(session.role === "PETUGAS" && { petugasId: session.id }),
+      ...(session.role === "operarios" && { operariosId: session.id }),
       ...(status && { status }),
     };
 
@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
             name: true,
           },
         },
-        petugas: {
+        operarios: {
           select: {
             id: true,
             name: true,
@@ -74,6 +74,6 @@ export async function GET(req: NextRequest) {
     });
   } catch (err) {
     console.error("TrashDeposit fetch error:", (err as Error).message);
-    return response(500, "Terjadi kesalahan saat mengambil data transaksi");
+    return response(500, "Ocurrió un error al obtener los datos de la transacción");
   }
 }

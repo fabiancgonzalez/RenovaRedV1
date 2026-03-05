@@ -26,7 +26,7 @@ import {
 import { loginSchema } from "@/schemas/auth-schema";
 import { toast } from "sonner";
 import Link from "next/link";
-import { User } from "@/types";
+import { Usuario } from "@/types";
 import { useRouter } from "next/navigation";
 import { fetcher } from "@/lib/fetcher";
 import { useAuthActions } from "@/stores/auth-store";
@@ -44,29 +44,29 @@ export default function Login() {
   async function onSubmit(values: z.infer<typeof loginSchema>) {
     startTransition(async () => {
       try {
-        const { data } = await fetcher<User>({
+        const { datos } = await fetcher<Usuario>({
           url: "/api/auth/login",
           method: "post",
           data: values,
           config: { withCredentials: true },
         });
 
-        if (!data) throw new Error();
-        await setUser(data);
+        if (!datos) throw new Error();
+        await setUser(datos);
 
-        toast.success("Login sukses! Mengarahkan...");
-        if (data.role === "ADMIN") {
+        toast.success("¡Inicio de sesión exitoso! Redirigiendo...");
+        if (datos.rol === "ADMIN") {
           router.replace("/admin/dashboard");
           return;
-        } else if (data.role === "PETUGAS") {
-          router.replace("/petugas/dashboard");
+        } else if (datos.rol === "OPERARIOS") {
+          router.replace("/operarios/dashboard");
           return;
         } else {
           router.replace("/dashboard");
         }
       } catch (error) {
         console.error("login error:", error);
-        toast.error((error as Error).message || "Terjadi kesalahan");
+        toast.error((error as Error).message || "Ocurrió un error");
       }
     });
   }
@@ -76,7 +76,7 @@ export default function Login() {
       <section className="order-1 md:order-2">
         <Card className="flex h-screen w-full flex-col justify-center rounded-none rounded-t-lg p-8 shadow-lg md:rounded-t-none md:rounded-l-lg md:p-12 lg:p-16">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold">Login</CardTitle>
+            <CardTitle className="text-2xl font-bold">Iniciar sesión</CardTitle>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -130,18 +130,18 @@ export default function Login() {
             </Form>
           </CardContent>
           <CardFooter className="text-muted-foreground flex justify-center gap-x-1 text-sm">
-            {"Belum punya akun?"}
+            {"¿No tienes una cuenta?"}
             <Button className="p-0" variant="link" asChild>
-              <Link href="/register">Register</Link>
+              <Link href="/register">Registrarse</Link>
             </Button>
           </CardFooter>
         </Card>
       </section>
       <section className="flex items-center justify-center p-16 md:order-1">
         <div className="max-w-md text-center">
-          <h2 className="text-3xl font-bold">Selamat Datang Kembali</h2>
+          <h2 className="text-3xl font-bold">Bienvenido de nuevo</h2>
           <p className="text-muted-foreground">
-            Masukkan detail pribadi Anda untuk menggunakan semua fitur situs
+            Introduce tus datos personales para usar todas las funciones del sitio
           </p>
         </div>
       </section>

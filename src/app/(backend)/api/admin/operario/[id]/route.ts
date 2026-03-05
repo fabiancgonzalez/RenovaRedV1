@@ -3,42 +3,44 @@ import { db } from "@/lib/db";
 import { response } from "@/lib/response";
 import { getUserFromSession } from "@/lib/session";
 import { validate } from "@/lib/validate";
-import { PetugasUpdateSchema } from "@/schemas/admin-schema";
+import { operariosUpdateSchema } from "@/schemas/admin-schema";
 
 export async function GET(
   _: NextRequest,
   { params }: { params: Promise<{ id: string }> },
-) {
+) 
+{
+
   const sessionUser = await getUserFromSession();
 
   if (!sessionUser || sessionUser.role !== "ADMIN") {
-    return response(401, "Tidak diizinkan");
+      return response(401, "No autorizado");
   }
 
   try {
     const { id } = await params;
 
-    const petugas = await db.user.findFirst({
+    const operario = await db.usuario.findFirst({
       where: {
         id,
-        role: "PETUGAS",
+        rol: "OPERARIO",
       },
       select: {
         id: true,
-        name: true,
+        nombre: true,
         email: true,
-        role: true,
+        rol: true,
       },
     });
 
-    if (!petugas) {
-      return response(404, "Petugas tidak ditemukan");
+    if (!operario) {
+      return response(404, "Operario no encontrado");
     }
 
-    return response(200, petugas);
+    return response(200, operario);
   } catch (error) {
-    console.error("Error fetching petugas:", error);
-    return response(500, "Terjadi kesalahan saat mengambil data petugas");
+    console.error("Error fetching operario:", error);
+    return response(500, "Ocurrió un error al obtener los datos del operario");
   }
 }
 
@@ -49,34 +51,34 @@ export async function PUT(
   const sessionUser = await getUserFromSession();
 
   if (!sessionUser || sessionUser.role !== "ADMIN") {
-    return response(401, "Tidak memiliki akses");
+    return response(401, "No autorizado");
   }
 
   try {
     const { id } = await params;
     const data = await req.json();
 
-    const validated = await validate(PetugasUpdateSchema, data);
+    const validated = await validate(operariosUpdateSchema, data);
 
     if (!validated.success) {
       return response(400, validated.error);
     }
 
-    const updated = await db.user.update({
+    const updated = await db.usuario.update({
       where: { id },
       data: validated.data,
       select: {
         id: true,
-        name: true,
+        nombre: true,
         email: true,
       },
     });
 
     return response(200, updated);
   } catch (error) {
-    console.error("Error updating petugas:", error);
+    console.error("Error updating operario:", error);
 
-    return response(500, "Gagal memperbarui data petugas");
+    return response(500, "Error al actualizar los datos del operario");
   }
 }
 
@@ -87,28 +89,28 @@ export async function DELETE(
   const sessionUser = await getUserFromSession();
 
   if (!sessionUser || sessionUser.role !== "ADMIN") {
-    return response(401, "Unauthorized");
+    return response(401, "No autorizado");
   }
 
   try {
     const { id } = await params;
 
-    const user = await db.user.findUnique({ where: { id } });
+    const user = await db.usuario.findUnique({ where: { id } });
 
     if (!user) {
-      return response(404, "Petugas tidak di temukan");
+      return response(404, "Operario no encontrado");
     }
 
-    if (user.role !== "PETUGAS") {
-      return response(403, "Hanya user dengan role: PETUGAS yang bisa dihapus");
+    if (user.rol !== "OPERARIO") {
+      return response(403, "Solo usuarios con rol: OPERARIO pueden ser eliminados");
     }
 
-    await db.user.delete({ where: { id } });
+    await db.usuario.delete({ where: { id } });
 
-    return response(200, "Petugas berhasil dihapus");
+    return response(200, "Operario eliminado con éxito");
   } catch (error) {
-    console.error("Error deleting petugas:", error);
+    console.error("Error deleting operario:", error);
 
-    return response(500, "Terjadi kesalahan saat menghapus petugas");
+    return response(500, "Ocurrió un error al eliminar el operario");
   }
 }

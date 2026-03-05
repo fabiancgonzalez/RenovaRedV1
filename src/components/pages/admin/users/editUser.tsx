@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { User } from "@/types";
+import { Usuario} from "@/types";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import * as React from "react";
@@ -26,7 +26,7 @@ import {
 import { fetcher } from "@/lib/fetcher";
 
 interface EditUserDialogProps {
-  user: User;
+  user: Usuario;
   onSuccess: () => unknown;
 }
 
@@ -34,7 +34,7 @@ export function EditUserDialog({ user, onSuccess }: EditUserDialogProps) {
   const [isPending, startTransition] = React.useTransition();
   const form = useForm<z.infer<typeof UserUpdateSchema>>({
     defaultValues: {
-      name: user.name,
+      name: user.nombre,
       email: user.email,
     },
   });
@@ -52,7 +52,7 @@ export function EditUserDialog({ user, onSuccess }: EditUserDialogProps) {
         });
 
         onSuccess();
-        toast.success(`Data user "${data.name}" berhasil disimpan`);
+        toast.success(`Datos del usuario "${data.name}" guardados correctamente`);
         setOpen(false);
       } catch (error) {
         console.error("edit User error:", error);
@@ -64,7 +64,7 @@ export function EditUserDialog({ user, onSuccess }: EditUserDialogProps) {
   React.useEffect(() => {
     if (open) {
       form.reset({
-        name: user.name,
+        name: user.nombre,
         email: user.email,
       });
     }
@@ -106,10 +106,10 @@ export function EditUserDialog({ user, onSuccess }: EditUserDialogProps) {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>Nombre</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="your name"
+                      placeholder="tu nombre"
                       className="focus-visible:ring-primary"
                       {...field}
                     />
@@ -124,7 +124,7 @@ export function EditUserDialog({ user, onSuccess }: EditUserDialogProps) {
               className="w-full cursor-pointer"
               disabled={isPending}
             >
-              {isPending ? "Loading..." : "Simpan Perubahan"}
+              {isPending ? "Cargando..." : "Guardar Cambios"}
             </Button>
           </form>
         </Form>

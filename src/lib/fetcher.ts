@@ -31,10 +31,10 @@ export async function fetcher<TResponse = unknown, TData = unknown>({
     if (error instanceof AxiosError) {
       const message =
         ((error.response?.data as ApiResponse)?.error as string) ||
-        "Terjadi kesalahan";
+        "Ocurrió un error";
       throw new Error(message);
     }
 
-    throw new Error((error as Error).message || "Terjadi Kesalahan");
+    throw new Error((error as Error).message || "Ocurrió un error");
   }
 }

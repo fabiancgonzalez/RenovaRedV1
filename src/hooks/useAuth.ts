@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useAuthActions } from "@/stores/auth-store";
-import { User } from "@/types";
+import { Usuario } from "@/types";
 import { useLoading } from "@/hooks/useLoading";
 import { fetcher } from "@/lib/fetcher";
 
@@ -18,15 +18,15 @@ export const useAuthCheck = () => {
       startLoading();
 
       try {
-        const { data } = await fetcher<User>({
+        const { datos } = await fetcher<Usuario>({
           url: "/api/auth/check",
           method: "get",
           config: { withCredentials: true },
         });
 
-        if (!data) throw new Error();
+        if (!datos) throw new Error();
 
-        await setUser(data);
+        await setUser(datos);
       } catch (error) {
         console.error("Auth check failed:", error);
         await clearUser();
@@ -40,7 +40,7 @@ export const useAuthCheck = () => {
     checkAuthStatus();
 
     return () => {
-      canceled = false;
+      canceled = true;
     };
   }, [clearUser, setInitialized, setUser, startLoading, stopLoading]);
 };

@@ -1,9 +1,9 @@
-import { TrashVerifyData } from "@/types";
+import { DatosEnvioBasura } from "@/types";
 import { create } from "zustand";
 
 interface QRState {
-  data: TrashVerifyData | null;
-  setData: (data: TrashVerifyData) => void;
+  data: DatosEnvioBasura | null;
+  setData: (data: DatosEnvioBasura) => void;
 }
 
 export const useQRStore = create<QRState>((set) => ({

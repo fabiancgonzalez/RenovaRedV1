@@ -31,7 +31,7 @@ export function useFetch<T = unknown>({
   const { startLoading, stopLoading } = useLoading(loadKey);
 
   const [data, setData] = useState<T | null>(null);
-  const [pagination, setPagination] = useState<ApiResponse["pagination"]>();
+  const [pagination, setPagination] = useState<ApiResponse["paginacion"]>();
   const [error, setError] = useState<unknown>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
@@ -76,15 +76,15 @@ export function useFetch<T = unknown>({
           } as AxiosRequestConfig,
         });
 
-        if (!response.data) throw new Error("terjadi kesalahan");
+        if (!response.datos) throw new Error("Ocurrió un error");
 
-        setData(response.data);
-        setPagination(response.pagination);
+        setData(response.datos);
+        setPagination(response.paginacion);
         setError(null);
 
-        return response.data;
+        return response.datos;
       } catch (err) {
-        const message = (err as Error).message || "Terjadi kesalahan.";
+        const message = (err as Error).message || "Ocurrió un error.";
         toast.error(message);
 
         setError(err);

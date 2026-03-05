@@ -18,7 +18,7 @@ import {
 import { AdminAnalyticData } from "@/types";
 
 interface Props {
-  data: AdminAnalyticData["totalSampah"] | undefined;
+  data: AdminAnalyticData["totalBasura"] | undefined;
 }
 
 const COLORS = [
@@ -28,20 +28,20 @@ const COLORS = [
   "#E74C3C",
   "#9B59B6",
   "#1ABC9C",
-]; // Tambah sesuai kebutuhan
+]; // Agrega más colores según sea necesario
 
 export default function TrashTypeTotalChart({ data }: Props) {
   const chartData = data?.map((item) => ({
-    name: item.type,
+    name: item.tipo,
     value: parseFloat(item.total.toFixed(2)),
   }));
 
   return (
     <Card className="hover:border-primary transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
       <CardHeader className="border-b pb-4">
-        <CardTitle className="text-lg font-semibold">Jenis Sampah</CardTitle>
+        <CardTitle className="text-lg font-semibold">Tipos de Basura</CardTitle>
         <CardDescription>
-          Distribusi total sampah berdasarkan jenis
+          Distribución total de basura por tipo
         </CardDescription>
       </CardHeader>
 

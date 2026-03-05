@@ -12,35 +12,35 @@ export async function GET(req: NextRequest) {
     const limit = 50;
     const offset = (page - 1) * limit;
 
-    const total = await db.user.count({
-      where: { role: "USER", currentRank: { not: null } },
+    const total = await db.usuario.count({
+      where: { rol: "USUARIO", rangoActual: { not: null } },
     });
 
     const totalPages = Math.ceil(total / limit);
 
-    const leaderboard = await db.user.findMany({
-      where: { role: "USER", currentRank: { not: null } },
-      orderBy: { currentRank: "asc" },
+    const leaderboard = await db.usuario.findMany({
+      where: { rol: "USUARIO", rangoActual: { not: null } },
+      orderBy: { rangoActual: "asc" },
       skip: offset,
       take: limit,
       select: {
         id: true,
-        name: true,
-        points: true,
-        currentRank: true,
+        nombre: true,
+        puntos: true,
+       rangoActual: true,
       },
     });
 
     let me = undefined;
 
-    if (user && user.role === "USER") {
-      const currentUser = await db.user.findUnique({
+    if (user && user.rol=== "USUARIO") {
+      const currentUser = await db.usuario.findUnique({
         where: { id: user.id },
         select: {
           id: true,
-          name: true,
-          points: true,
-          currentRank: true,
+          nombre: true,
+          puntos: true,
+          rangoActual: true,
         },
       });
 
@@ -62,6 +62,6 @@ export async function GET(req: NextRequest) {
     );
   } catch (err) {
     console.error("Leaderboard error:", err);
-    return response(500, "Terjadi kesalahan saat mengambil leaderboard");
+    return response(500, "Ocurrió un error al cargar el ranking");
   }
 }

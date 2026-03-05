@@ -13,19 +13,19 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "GreenPay - Tukar Sampah Jadi Saldo Digital",
+  title: "RenovaRed- Cambia basura por saldo digital",
   description:
-    "Ubah sampah jadi saldo digital dan bantu lingkungan bersama GreenPay.",
+    "Convierte basura en saldo digital y ayuda al medio ambiente con RenovaRed.",
   alternates: {
-    canonical: `${process.env.APP_URL}/`,
-  },
-  openGraph: {
-    title: "GreenPay",
-    description: "Platform tukar sampah jadi saldo digital berbasis komunitas.",
-    url: `${process.env.APP_URL}/`,
-    siteName: "GreenPay",
-    type: "website",
-  },
+  canonical: `${process.env.APP_URL}/`,
+},
+openGraph: {
+  title: "RenovaRed - Cambia basura por saldo digital",
+  description: "Plataforma comunitaria para cambiar basura por saldo digital.",
+  url: `${process.env.APP_URL}/`,
+  siteName: "RenovaRed",
+  type: "website",
+},
 };
 
 export default function RootLayout({

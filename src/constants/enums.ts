@@ -1,18 +1,18 @@
 export enum role {
-  USER = "USER",
-  PETUGAS = "PETUGAS",
+  USER = "USUARIO",
+  OPERARIOS = "OPERARIOS",
   ADMIN = "ADMIN",
 }
 
 export enum trashType {
-  PLASTIC = "PLASTIC",
-  PAPER = "PAPER",
+  PLASTICO = "PLASTICO",
+  PAPEL = "PAPEL",
   METAL = "METAL",
-  ORGANIC = "ORGANIC",
-  OTHER = "OTHER",
+  ORGANICO = "ORGANICO",
+  OTRO = "OTRO",
 }
 
 export enum status {
-  APPROVED = "APPROVED",
-  REJECTED = "REJECTED",
+  APPROVED = "APROBADO",
+  REJECTED = "RECHAZADO",
 }

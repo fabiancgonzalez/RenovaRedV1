@@ -9,7 +9,7 @@ export default withAuth(
     return children;
   },
   undefined,
-  ["USER"],
+  ["USUARIO"],
 );
 
 // export default function Layout({

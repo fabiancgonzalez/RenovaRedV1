@@ -11,7 +11,7 @@ export default function CTASection() {
         {/* text */}
         <div className="space-y-1">
           <h1 className="text-4xl font-bold md:text-5xl">
-            Mulai Tukar Sampahmu dan Dapatkan <br />
+            Empieza a intercambiar tu basura y obtén <br />
             <span className="text-primary">Saldo Digital!</span>
           </h1>
         </div>
@@ -22,7 +22,7 @@ export default function CTASection() {
             className="relative cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]"
             asChild
           >
-            <Link href="/register">Daftar Gratis Sekarang</Link>
+            <Link href="/register">Regístrate gratis ahora</Link>
           </Button>
         </div>
       </div>

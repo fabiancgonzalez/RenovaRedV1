@@ -5,23 +5,23 @@ import * as React from "react";
 
 const benefits = [
   {
-    icon: <DollarSign className="text-primary h-6 w-6" />,
-    title: "Ubah sampah jadi cuan",
+  icon: <DollarSign className="text-primary h-6 w-6" />,
+    title: "Convierte la basura en puntos",
     className: "lg:-translate-x-[23vw] lg:translate-y-10",
   },
   {
     icon: <Leaf className="text-primary h-6 w-6" />,
-    title: "Bantu lingkungan jadi lebih bersih",
+    title: "Ayuda a tener un ambiente más limpio",
     className: "lg:translate-x-[26vw] lg:-translate-y-32",
   },
   {
     icon: <Search className="text-primary h-6 w-6" />,
-    title: "Proses cepat & transparan",
+    title: "Proceso rápido y transparente",
     className: "lg:translate-x-[22vw] lg:translate-y-24",
   },
   {
     icon: <BarChart3 className="text-primary h-6 w-6" />,
-    title: "Pantau saldo & leaderboard",
+    title: "Monitorea tu saldo y clasificación",
     className: "lg:-translate-x-[17vw] lg:-translate-y-20",
   },
 ];
@@ -38,7 +38,7 @@ export default function WhyUsSection() {
       <div className="flex flex-col items-center justify-center space-y-1 text-center">
         <h1 className="text-4xl font-bold md:text-5xl">Kenapa Kami?</h1>
         <p className="text-muted-foreground max-w-md text-sm">
-          Alasan kenapa ribuan orang memilih GreenPay.
+          La razón por la que miles de personas eligen RenovaRed
         </p>
       </div>
 

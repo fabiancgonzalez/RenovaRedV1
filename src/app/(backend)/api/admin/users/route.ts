@@ -8,7 +8,7 @@ export async function GET(request: Request) {
     const sessionUser = await getUserFromSession();
 
     if (!sessionUser || sessionUser.role !== "ADMIN") {
-      return response(401, "Tidak memiliki akses");
+      return response(401, "No tienes acceso");
     }
 
     const { searchParams } = new URL(request.url);
@@ -35,11 +35,11 @@ export async function GET(request: Request) {
 
       users = await db.$queryRawUnsafe(
         `
-        SELECT id, name, email, "createdAt"
-        FROM "User"
-        WHERE role = 'USER'
+        SELECT id, nombre, email, "creadoEn"
+        FROM "Usuario"
+        WHERE rol = 'USUARIO'
         AND ${conditions}
-        ORDER BY "createdAt" DESC
+        ORDER BY "creadoEn" DESC
         LIMIT ${limit} OFFSET ${offset}
       `,
         ...keywords,
@@ -48,8 +48,8 @@ export async function GET(request: Request) {
       const totalResult = await db.$queryRawUnsafe<{ count: bigint }[]>(
         `
         SELECT COUNT(*) as count
-        FROM "User"
-        WHERE role = 'USER'
+        FROM "Usuario"
+        WHERE rol = 'USUARIO'
         AND ${conditions}
       `,
         ...keywords,
@@ -58,19 +58,19 @@ export async function GET(request: Request) {
       total = Number(totalResult[0].count);
     } else {
       const [userResult, totalResult] = await Promise.all([
-        db.user.findMany({
-          where: { role: "USER" },
+        db.usuario.findMany({
+          where: { rol: "USUARIO" },
           select: {
             id: true,
-            name: true,
+            nombre: true,
             email: true,
-            createdAt: true,
+            creadoEn: true,
           },
-          orderBy: { createdAt: "desc" },
+          orderBy: { creadoEn: "desc" },
           skip: offset,
           take: limit,
         }),
-        db.user.count({ where: { role: "USER" } }),
+        db.usuario.count({ where: { rol: "USUARIO" } }),
       ]);
 
       users = userResult;
@@ -89,7 +89,7 @@ export async function GET(request: Request) {
     const errorMessage =
       APP_ENV === "development"
         ? `Database error: ${error instanceof Error ? error.message : "Unknown error"}`
-        : "Terjadi kesalahan saat mengambil data user";
+        : "Ocurrió un error al obtener los datos del usuario";
 
     return response(500, errorMessage);
   }

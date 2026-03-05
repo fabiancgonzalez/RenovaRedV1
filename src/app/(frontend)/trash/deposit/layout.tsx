@@ -1,16 +1,16 @@
 import React from "react";
 
 export const metadata = {
-  title: "Setor Sampah | GreenPay",
+  title: "Depositar basura | GreenPay",
   description:
-    "Setor sampah Anda di GreenPay dan ubah menjadi saldo digital. Ikut serta dalam gerakan peduli lingkungan dan dapatkan manfaatnya.",
+    "Deposita tu basura en GreenPay y conviértela en saldo digital. Únete al movimiento de cuidado del medio ambiente y obtén sus beneficios.",
   alternates: {
     canonical: `${process.env.APP_URL}/trash/desosit`,
   },
   openGraph: {
-    title: "Setor Sampah | GreenPay",
+    title: "Depositar basura | GreenPay",
     description:
-      "Setorkan sampah dengan mudah melalui GreenPay. Dukung lingkungan bersih sambil mendapatkan saldo digital.",
+      "Deposita basura fácilmente a través de GreenPay. Apoya un ambiente limpio mientras obtienes saldo digital.",
     url: `${process.env.APP_URL}/trash/desosit`,
     siteName: "GreenPay",
     type: "website",

@@ -1,13 +1,13 @@
 import { z } from "zod";
-import { TrashType, Status } from "@/generated/prisma";
+import {TipoBasura, Estado } from "@/generated/prisma";
 
 export const prepareDepositTrashSchema = z.object({
   trash: z.array(
     z.object({
-      trashType: z.enum(TrashType, "Jenis sampah tidak valid"),
+      trashType: z.enum(TipoBasura, "Tipo de basura no válido"),
       weight: z
-        .number("Berat harus berupa angka")
-        .positive("Berat harus lebih dari 0"),
+        .number("El peso debe ser un número")
+        .positive("El peso debe ser mayor a 0"),
     }),
   ),
 });
@@ -15,24 +15,24 @@ export const prepareDepositTrashSchema = z.object({
 export const verifyDepositTrashSchema = z.object({
   payloadId: z
     .string()
-    .min(10, "Payload id harus berisikan 10 karakter")
-    .max(10, "Payload id harus berisikan 10 karakter"),
-  signature: z.string().min(10, "Signature minimal 10 karakter"),
+    .min(10, "El ID de carga debe tener 10 caracteres")
+    .max(10, "El ID de carga debe tener 10 caracteres"),
+  signature: z.string().min(10, "La firma mínima 10 caracteres"),
 });
 
 export const submitDepositTrashSchema = z.object({
-  payloadId: z.string().min(10, "id minimal 10 karakter"),
-  userId: z.string().min(1, "User ID wajib diisi"),
+  payloadId: z.string().min(10, "ID mínimo 10 caracteres"),
+  userId: z.string().min(1, "El ID de usuario es obligatorio"),
   trash: z
     .array(
       z.object({
-        trashType: z.enum(TrashType, "Jenis sampah tidak valid"),
+        trashType: z.enum(TipoBasura, "Tipo de basura no válido"),
         weight: z
-          .number("Berat harus berupa angka")
-          .positive("Berat harus lebih dari 0"),
+          .number("El peso debe ser un número")
+          .positive("El peso debe ser mayor a 0"),
       }),
     )
-    .min(1, "Minimal satu data sampah diperlukan"),
-  signature: z.string().min(10, "Signature minimal 10 karakter"),
-  status: z.enum(Status, "Status transaksi tidak valid"),
+    .min(1, "Se requiere al menos un dato de basura"),
+  signature: z.string().min(10, "La firma mínima 10 caracteres"),
+  status: z.enum(Estado, "Estado de la transacción no válido"),
 });

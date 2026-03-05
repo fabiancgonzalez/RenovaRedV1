@@ -10,18 +10,18 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { User } from "@/types";
+import { Usuario } from "@/types";
 import { fetcher } from "@/lib/fetcher";
 
-interface DeletePetugasDialogProps {
-  petugas: User;
+interface DeleteoperariosDialogProps {
+  operarios: Usuario;
   onSuccess: () => void;
 }
 
-export function DeletePetugasDialog({
-  petugas,
+export function DeleteoperariosDialog({
+  operarios,
   onSuccess,
-}: DeletePetugasDialogProps) {
+}: DeleteoperariosDialogProps) {
   const [open, setOpen] = React.useState(false);
   const [isPending, startTransition] = React.useTransition();
 
@@ -29,16 +29,16 @@ export function DeletePetugasDialog({
     startTransition(async () => {
       try {
         await fetcher({
-          url: `/api/admin/petugas/${petugas.id}`,
+          url: `/api/admin/operarios/${operarios.id}`,
           method: "delete",
           config: { withCredentials: true },
         });
 
-        toast.success(`Petugas "${petugas.name}" berhasil dihapus`);
+        toast.success(`El operario "${operarios.nombre}" eliminado exitosamente`);
         onSuccess();
       } catch (error) {
-        console.error("Delete petugas error:", error);
-        toast.error((error as Error).message || "Terjadi kesalahan");
+        console.error("Delete operarios error:", error);
+        toast.error((error as Error).message || "Ocurrió un error");
       } finally {
         setOpen(false);
       }
@@ -49,16 +49,16 @@ export function DeletePetugasDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button className="cursor-pointer" variant="destructive" size="sm">
-          Hapus
+          Eliminar
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Hapus Petugas</DialogTitle>
+          <DialogTitle>Eliminar operario</DialogTitle>
         </DialogHeader>
         <p className="text-sm">
-          Apakah kamu yakin ingin menghapus petugas{" "}
-          <strong>{petugas.name}</strong>? Tindakan ini tidak dapat dibatalkan.
+          ¿Estás seguro de que quieres eliminar al operario{" "}
+          <strong>{operarios.nombre}</strong>? Esta acción no se puede deshacer.
         </p>
         <div className="mt-4 flex justify-end gap-2">
           <Button
@@ -68,7 +68,7 @@ export function DeletePetugasDialog({
             disabled={isPending}
             className="cursor-pointer"
           >
-            Batal
+            Cancelar
           </Button>
           <Button
             type="button"
@@ -77,7 +77,7 @@ export function DeletePetugasDialog({
             disabled={isPending}
             className="cursor-pointer"
           >
-            {isPending ? "Menghapus..." : "Hapus"}
+            {isPending ? "Eliminando..." : "Eliminar"}
           </Button>
         </div>
       </DialogContent>

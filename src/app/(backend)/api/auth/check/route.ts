@@ -6,9 +6,9 @@ export async function GET(req: NextRequest) {
   try {
     const token = req.cookies.get("auth_token")?.value;
 
-    // jika token tidak ada
+    
     if (!token) {
-      const res = response(401, "Tidak terautentikasi");
+      const res = response(401, "No estás autenticado");
       res.cookies.delete("auth_token");
 
       return res;
@@ -16,9 +16,9 @@ export async function GET(req: NextRequest) {
 
     const payload = verifyToken(token);
 
-    // jika tidak ada payload atau tidak terverifikasi
+    
     if (!payload) {
-      const res = response(401, "Tidak terautentikasi");
+      const res = response(401, "No estás autenticado");
       res.cookies.delete("auth_token");
 
       return res;
@@ -26,8 +26,8 @@ export async function GET(req: NextRequest) {
 
     return response(200, payload);
   } catch (err) {
-    // menangkap error pada server
+   
     console.error(`error : ${(err as Error).message}`);
-    return response(500, "Terjadi kesalahan");
+    return response(500, "Ocurrió un error en el servidor");
   }
 }

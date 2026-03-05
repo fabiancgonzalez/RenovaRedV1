@@ -1,173 +1,173 @@
 import { BalanceRefType, Role, Status, TrashType } from "@/generated/prisma";
 import { Decimal } from "@/generated/prisma/runtime/library";
 
-export interface Pagination {
-  page: number;
-  limit: number;
+export interface Paginacion {
+  pagina: number;
+  limite: number;
   total: number;
-  totalPages: number;
+  totalPaginas: number;
 }
 
 export interface ApiResponse<T = unknown> {
-  success: boolean;
-  message: string;
-  data?: T | null;
-  pagination?: Pagination;
+  exito: boolean;
+  mensaje: string;
+  datos?: T | null;
+  paginacion?: Paginacion;
   error?: unknown;
 }
 
-export interface User {
+export interface Usuario {
   id: string;
   email: string;
-  name: string;
-  role: Role;
+  nombre: string;
+  rol: Role;
 }
 
-export interface UserData {
-  name: string;
+export interface DatosUsuario {
+  nombre: string;
   id: string;
   email: string;
-  points: number;
-  balance: string;
-  currentRank: number | null;
-  lastRank: number | null;
-  role: Role;
-  createdAt: Date;
+  puntos: number;
+  saldo: string;
+  rangoActual: number | null;
+  rangoAnterior: number | null;
+  rol: Role;
+  creadoEn: Date;
 }
 
-// ======================== interface leaderboard routes ========================
-export interface LeaderboardData {
-  users: {
-    name: string;
+// ======================== interface rutas tabla de clasificación ========================
+export interface DatosClasificacion {
+  usuarios: {
+    nombre: string;
     id: string;
-    points: number;
-    currentRank: number | null;
+    puntos: number;
+    rangoActual: number | null;
   }[];
-  me:
+  yo:
     | {
-        name: string;
+        nombre: string;
         id: string;
-        points: number;
-        currentRank: number | null;
+        puntos: number;
+        rangoActual: number | null;
       }
     | undefined;
 }
 
 export interface AdminAnalyticData {
-  totalUser: number;
-  totalPetugas: number;
-  totalTransaksi: number;
-  totalSampah: {
-    type: $Enums.TrashType;
+  totalUsuarios: number;
+  totalOperarios: number;
+  totalTransacciones: number;
+  totalBasura: {
+    tipo: TrashType;
     total: number;
   }[];
-  transaksiPerBulan: {
-    bulan: number;
-    tahun: number;
-    jumlah: number;
+  transaccionesPorMes: {
+    mes: number;
+    anio: number;
+    cantidad: number;
   }[];
-  transaksiStatus: {
-    approved: number;
-    rejected: number;
+  estadoTransacciones: {
+    aprobadas: number;
+    rechazadas: number;
   };
 }
 
-export interface AdminUserData {
+export interface DatosUsuarioAdmin {
   id: string;
   email: string;
-  name: string;
-  createdAt: Date;
+  nombre: string;
+  creadoEn: Date;
 }
 
-// ======================== interface Trash routes ========================
-export interface TrashPrepareData {
-  payloadId: string;
-  signature: string;
-  expiresAt: number;
+// ======================== interface rutas de Basura ========================
+export interface DatosPreparacionBasura {
+  idCarga: string;
+  firma: string;
+  expiraEn: number;
 }
 
-export interface TrashItem {
-  trashType: TrashType;
-  weight: number;
-  points: number;
+export interface ItemBasura {
+  tipoBasura: TrashType;
+  peso: number;
+  puntos: number;
 }
 
-interface TrashHistory {
-  status: Status;
-  signature: string;
+interface HistorialBasura {
+  estado: Status;
+  firma: string;
   id: string;
-  createdAt: Date;
-  user: {
-    name: string;
+  creadoEn: Date;
+  usuario: {
+    nombre: string;
     id: string;
   };
-  petugas: {
-    name: string;
+  operario: {
+    nombre: string;
     id: string;
   } | null;
-  items: TrashItem[];
+  items: ItemBasura[];
 }
 
-export type TrashHistoryData = TrashHistory[];
+export type DatosHistorialBasura = HistorialBasura[];
 
-export interface TrashSubmitData {
+export interface DatosEnvioBasura {
   id: string;
-  status: Status;
-  createdAt: Date;
-  signature: string;
-  petugas: {
-    name: string;
+  estado: Status;
+  creadoEn: Date;
+  firma: string;
+  operario: {
+    nombre: string;
     id: string;
   } | null;
   items: {
-    trashType: TrashType;
-    weight: number;
+    tipoBasura: TrashType;
+    peso: number;
     id: string;
-    points: number;
-    trashDepositId: string;
+    puntos: number;
+    idDepositoBasura: string;
   }[];
-  totalPoints: number;
-  totalWeight: number;
+  totalPuntos: number;
+  totalPeso: number;
 }
 
-export interface TrashPayload {
-  user: {
+export interface CargaBasura {
+  usuario: {
     id: string;
-    name: string;
+    nombre: string;
   };
-  trash: {
-    trashType: TrashType;
-    weight: number;
+  basura: {
+    tipoBasura: TrashType;
+    peso: number;
   }[];
   timestamp: number;
-  expiresAt: number;
+  expiraEn: number;
 }
 
-export interface TrashVerifyData {
-  payload: {
-    user: {
+export interface DatosVerificacionBasura {
+  carga: {
+    usuario: {
       id: string;
-      name: string;
+      nombre: string;
     };
-    trash: {
-      trashType: TrashType;
-      weight: number;
+    basura: {
+      tipoBasura: TrashType;
+      peso: number;
     }[];
     timestamp: number;
-    expiresAt: number;
-    payloadId: string;
+    expiraEn: number;
+    idCarga: string;
   };
-  signature: string;
+  firma: string;
 }
 
-// balance
-interface BalanceHistory {
+// saldo
+interface HistorialSaldo {
   id: string;
-  createdAt: Date;
-  amount: Decimal;
-  reason: string;
-  refType: BalanceRefType;
-  refId: string | null;
+  creadoEn: Date;
+  monto: Decimal;
+  motivo: string;
+  tipoReferencia: BalanceRefType;
+  idReferencia: string | null;
 }
 
-export type BalanceHistoryData = BalanceHistory[];
+export type DatosHistorialSaldo = HistorialSaldo[];

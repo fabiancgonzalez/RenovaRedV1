@@ -24,11 +24,11 @@ import {
 } from "@/components/ui/form";
 import { fetcher } from "@/lib/fetcher";
 
-interface AddPetugasDialogProps {
+interface AddoperariosDialogProps {
   onSuccess: () => void;
 }
 
-export function AddPetugasDialog({ onSuccess }: AddPetugasDialogProps) {
+export function AddoperariosDialog({ onSuccess }: AddoperariosDialogProps) {
   const [open, setOpen] = React.useState(false);
   const [isPending, startTransition] = React.useTransition();
 
@@ -45,18 +45,18 @@ export function AddPetugasDialog({ onSuccess }: AddPetugasDialogProps) {
     startTransition(async () => {
       try {
         await fetcher({
-          url: "/api/admin/petugas",
+          url: "/api/admin/operarios",
           method: "post",
           data: values,
           config: { withCredentials: true },
         });
 
-        toast.success("Petugas baru berhasil ditambahkan");
+        toast.success("Operario nuevo agregado correctamente");
         onSuccess();
         setOpen(false);
       } catch (error) {
-        console.error("add Petugas error:", error);
-        toast.error((error as Error).message || "Terjadi kesalahan");
+        console.error("add operarios error:", error);
+        toast.error((error as Error).message || "Ocurrió un error");
       }
     });
   };
@@ -65,12 +65,12 @@ export function AddPetugasDialog({ onSuccess }: AddPetugasDialogProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button className="relative cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
-          Tambah Petugas
+          Agregar operario
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Tambah Petugas Baru</DialogTitle>
+          <DialogTitle>Agregar operario</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
@@ -96,11 +96,11 @@ export function AddPetugasDialog({ onSuccess }: AddPetugasDialogProps) {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nama</FormLabel>
+                  <FormLabel>Nombre</FormLabel>
                   <FormControl>
                     <Input
                       autoComplete="off"
-                      placeholder="Nama Lengkap"
+                      placeholder="ingresa tu nombre"
                       {...field}
                     />
                   </FormControl>
@@ -126,7 +126,7 @@ export function AddPetugasDialog({ onSuccess }: AddPetugasDialogProps) {
               name="confirmPassword"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Konfirmasi Password</FormLabel>
+                  <FormLabel>Confirmar Password</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="********" {...field} />
                   </FormControl>
@@ -139,7 +139,7 @@ export function AddPetugasDialog({ onSuccess }: AddPetugasDialogProps) {
               className="w-full cursor-pointer"
               disabled={isPending}
             >
-              {isPending ? "Menyimpan..." : "Simpan"}
+              {isPending ? "Guardando..." : "Guardar"}
             </Button>
           </form>
         </Form>

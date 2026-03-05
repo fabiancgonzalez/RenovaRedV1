@@ -12,8 +12,8 @@ export async function POST(req: NextRequest) {
   try {
     const sessionUser = await getUserFromSession();
 
-    if (!sessionUser || sessionUser.role !== "PETUGAS") {
-      return response(403, "Hanya petugas yang dapat memverifikasi transaksi");
+    if (!sessionUser || sessionUser.role !== "operarios") {
+      return response(403, "Hanya operarios yang dapat memverifikasi transaksi");
     }
 
     const data = await req.json();
@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
 
     // Validasi signature
     const isValid = verifySignature(payloadId, signature);
-    if (!isValid) return response(400, "QR signature tidak valid");
+    if (!isValid) return response(400, "Firma QR inválida");
 
     // Cek timestamp
     const now = Date.now();

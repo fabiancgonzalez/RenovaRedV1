@@ -9,12 +9,12 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { User } from "@/types";
+import { Usuario} from "@/types";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import * as React from "react";
 import { z } from "zod";
-import { PetugasUpdateSchema } from "@/schemas/admin-schema";
+import { operariosUpdateSchema } from "@/schemas/admin-schema";
 import {
   Form,
   FormControl,
@@ -25,41 +25,41 @@ import {
 } from "@/components/ui/form";
 import { fetcher } from "@/lib/fetcher";
 
-interface EditpetugasDialogProps {
-  petugas: User;
+interface EditoperariosDialogProps {
+  operarios: Usuario;
   onSuccess: () => void;
 }
 
-export function EditPetugasDialog({
-  petugas,
+export function EditoperariosDialog({
+  operarios,
   onSuccess,
-}: EditpetugasDialogProps) {
+}: EditoperariosDialogProps) {
   const [isPending, startTransition] = React.useTransition();
-  const form = useForm<z.infer<typeof PetugasUpdateSchema>>({
+  const form = useForm<z.infer<typeof operariosUpdateSchema>>({
     defaultValues: {
-      name: petugas.name,
-      email: petugas.email,
+      name: operarios.nombre,
+      email: operarios.email,
     },
   });
 
   const [open, setOpen] = React.useState(false);
 
-  const onSubmit = async (values: z.infer<typeof PetugasUpdateSchema>) => {
+  const onSubmit = async (values: z.infer<typeof operariosUpdateSchema>) => {
     startTransition(async () => {
       try {
-        await fetcher<User>({
-          url: `/api/admin/petugas/${petugas.id}`,
+        await fetcher<Usuario>({
+          url: `/api/admin/operarios/${operarios.id}`,
           method: "put",
           data: values,
           config: { withCredentials: true },
         });
 
         onSuccess();
-        toast.success(`Data petugas "${values.name}" berhasil disimpan`);
+        toast.success(`Datos del operario "${values.name}" guardados correctamente`);
         setOpen(false);
       } catch (error) {
-        console.error("edit Petugas error:", error);
-        toast.error((error as Error).message || "Terjadi kesalahan");
+        console.error("editar operarios error:", error);
+        toast.error((error as Error).message || "Ocurrió un error");
       }
     });
   };
@@ -67,11 +67,11 @@ export function EditPetugasDialog({
   React.useEffect(() => {
     if (open) {
       form.reset({
-        name: petugas.name,
-        email: petugas.email,
+        name: operarios.nombre,
+        email: operarios.email,
       });
     }
-  }, [open, petugas, form]);
+  }, [open, operarios, form]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -82,7 +82,7 @@ export function EditPetugasDialog({
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Edit petugas</DialogTitle>
+          <DialogTitle>Edit operarios</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
@@ -95,7 +95,7 @@ export function EditPetugasDialog({
                   <FormControl>
                     <Input
                       type="email"
-                      placeholder="you@example.com"
+                      placeholder="tu@example.com"
                       className="focus-visible:ring-primary"
                       {...field}
                     />
@@ -109,7 +109,7 @@ export function EditPetugasDialog({
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>Nombre</FormLabel>
                   <FormControl>
                     <Input
                       placeholder="your name"
@@ -127,7 +127,7 @@ export function EditPetugasDialog({
               className="w-full cursor-pointer"
               disabled={isPending}
             >
-              {isPending ? "Loading..." : "Simpan Perubahan"}
+              {isPending ? "Cargando..." : "Guardar Cambios"}
             </Button>
           </form>
         </Form>

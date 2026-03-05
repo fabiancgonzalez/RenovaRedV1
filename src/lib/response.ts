@@ -1,4 +1,4 @@
-import { ApiResponse } from "@/types";
+import type { ApiResponse } from "./api-response";
 import { NextResponse } from "next/server";
 
 const defaultMessages: Record<number, string> = {
@@ -33,7 +33,7 @@ export function response<T>(
   const body: ApiResponse<T> = {
     success,
     message,
-    data: success ? data : null,
+    data: success ? (data ?? null) : null,
     error,
     pagination: success ? pagination : undefined,
   };

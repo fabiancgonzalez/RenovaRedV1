@@ -19,22 +19,22 @@ import {
 } from "recharts";
 
 interface Props {
-  data: AdminAnalyticData["transaksiPerBulan"] | undefined;
+  data: AdminAnalyticData["transaccionesPorMes"] | undefined;
 }
 
 export default function TransactionChart({ data }: Props) {
   const formattedData = data?.map((item) => ({
-    label: `${item.bulan.toString().padStart(2, "0")}/${item.tahun}`,
-    jumlah: item.jumlah,
+    label: `${item.mes.toString().padStart(2, "0")}/${item.anio}`,
+    cantidad: item.cantidad,
   }));
 
   return (
     <Card className="hover:border-primary transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
       <CardHeader className="border-b pb-4">
         <CardTitle className="text-lg font-semibold">
-          Statistik Transaksi Bulanan
+          Estadísticas de Transacciones Mensuales
         </CardTitle>
-        <CardDescription>{"Jumlah transaksi tiap bulan (Kg)"}</CardDescription>
+        <CardDescription>{"Cantidad de transacciones por mes (Kg)"}</CardDescription>
       </CardHeader>
 
       <CardContent className="px-4 pt-6 sm:px-6">
@@ -44,7 +44,7 @@ export default function TransactionChart({ data }: Props) {
             margin={{ top: 10, right: 20, left: 0, bottom: 0 }}
           >
             <defs>
-              <linearGradient id="fillJumlah" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="fillCantidad" x1="0" y1="0" x2="0" y2="1">
                 <stop
                   offset="5%"
                   stopColor="var(--primary)"
@@ -88,9 +88,9 @@ export default function TransactionChart({ data }: Props) {
             />
             <Area
               type="monotone"
-              dataKey="jumlah"
+              dataKey="cantidad"
               stroke="var(--primary)"
-              fill="url(#fillJumlah)"
+              fill="url(#fillCantidad)"
               strokeWidth={2}
             />
           </AreaChart>

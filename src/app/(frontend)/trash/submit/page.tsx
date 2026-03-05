@@ -43,7 +43,7 @@ const trashTypes = [
   { value: TrashType.OTHER, label: "Lainnya" },
 ];
 
-export default withAuth(TrashSubmitPage, undefined, ["PETUGAS"]);
+export default withAuth(TrashSubmitPage, undefined, ["operarios"]);
 
 function TrashSubmitPage() {
   const QRData = useQRData();
@@ -92,12 +92,12 @@ function TrashSubmitPage() {
         if (!data) throw new Error("Response data kosong");
 
         if (data.status === "APPROVED") {
-          toast.success("Transaksi disetujui", {
-            description: `Berhasil mendapatkan ${data.totalPoints} poin dari ${data.totalWeight.toFixed(2)} kg sampah`,
+          toast.success("Transacción aprobada", {
+            description: `Lograste obtener ${data.totalPoints} puntos de ${data.totalWeight.toFixed(2)} kg de basura`,
           });
         } else if (data.status === "REJECTED") {
-          toast.error("Transaksi ditolak", {
-            description: `${data.totalWeight.toFixed(2)} kg sampah tidak memenuhi kriteria`,
+          toast.error("Transacción rechazada", {
+            description: `${data.totalWeight.toFixed(2)} kg de basura no cumple con los criterios`,
           });
         }
 
@@ -124,7 +124,7 @@ function TrashSubmitPage() {
         <Card className="mx-auto max-w-2xl min-w-96 p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-semibold">Konfirmasi Setor Sampah</h2>
+              <h2 className="text-xl font-semibold">Confirmar depósito de basura</h2>
               <p className="text-muted-foreground">
                 {QRData.payload.user.name}
               </p>
@@ -233,7 +233,7 @@ function TrashSubmitPage() {
                   if (newType) {
                     append({ trashType: newType, weight: 0.01 });
                   } else {
-                    toast.error("Semua jenis sampah sudah ditambahkan");
+                    toast.error("Todos los tipos de basura ya se han agregado");
                   }
                 }}
               >

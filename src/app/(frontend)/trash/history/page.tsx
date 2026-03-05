@@ -29,7 +29,7 @@ import * as React from "react";
 
 export default withAuth(withSuspense(TrashHistoryPage), undefined, [
   "USER",
-  "PETUGAS",
+  "operarios",
 ]);
 
 // const statusOptions = [
@@ -53,7 +53,7 @@ function TrashHistoryPage() {
       header={
         <SimpleNavbar
           backTo={
-            user?.role === "PETUGAS" ? "/petugas/dashboard" : "/dashboard"
+            user?.role === "operarios" ? "/operarios/dashboard" : "/dashboard"
           }
         />
       }
@@ -61,11 +61,11 @@ function TrashHistoryPage() {
     >
       <section className="grid space-y-6">
         <div>
-          <h3 className="text-2xl font-semibold">Riwayat Transaksi</h3>
+          <h3 className="text-2xl font-semibold">Historial de transacciones</h3>
           <p className="text-muted-foreground text-sm">
-            Semua aktivitas penukaran sampah yang kamu lakukan tercatat di sini.
-            Cek jenis sampah, jumlah poin yang kamu dapat, serta status
-            verifikasi dari petugas.
+            Todas las actividades de intercambio de basura que realizaste están registradas aquí.
+            Revisa el tipo de basura, la cantidad de puntos que obtuviste y el estado
+            de verificación por parte del agente.
           </p>
         </div>
 
@@ -101,10 +101,10 @@ function TrashHistoryPage() {
               <TableRow>
                 <TableHead>ID</TableHead>
                 <TableHead>
-                  {user?.role === "PETUGAS" ? "Pengguna" : "Petugas"}
+                  {user?.role === "operarios" ? "Usuario" : "Agente"}
                 </TableHead>
-                <TableHead>Jenis Sampah</TableHead>
-                <TableHead>{"Berat(Kg)"}</TableHead>
+                <TableHead>Tipo de basura</TableHead>
+                <TableHead>{"Peso (Kg)"}</TableHead>
                 <TableHead>Points</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Tanggal</TableHead>
@@ -133,9 +133,9 @@ function TrashHistoryPage() {
                         </span>
                       </TableCell>
                       <TableCell>
-                        {user?.role === "PETUGAS"
+                        {user?.role === "operarios"
                           ? tx.user.name
-                          : (tx.petugas?.name ?? "-")}
+                          : (tx.operarios?.name ?? "-")}
                       </TableCell>
                       <TableCell>{jenisSampah}</TableCell>
                       <TableCell>{totalBerat.toFixed(2)}</TableCell>

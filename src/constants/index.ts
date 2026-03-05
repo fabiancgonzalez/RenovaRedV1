@@ -1,22 +1,22 @@
-import { TrashType } from "@/generated/prisma";
+import { TipoBasura } from "@/generated/prisma";
 
-// QR Code hanya berlaku 10 menit
+// El código QR solo es válido 10 minutos
 export const QR_CODE_EXPIRATION = 600_000; // 10 minutes
 
-// Points per kg untuk setiap jenis sampah (disesuaikan harga pasar rata-rata)
-export const POINTS_PER_KG: Record<TrashType, number> = {
-  PLASTIC: 10, // Plastik bernilai sedang
-  PAPER: 5, // Kertas sekitar setengah nilai plastik
-  METAL: 25, // Logam punya nilai sangat tinggi
-  ORGANIC: 2, // Organik bernilai rendah
-  OTHER: 1, // Lain-lain sulit didaur ulang
+// Puntos por kg para cada tipo de basura (ajustado al precio medio del mercado)
+export const POINTS_PER_KG: Record<TipoBasura, number> = {
+  PLASTICO: 10, // Plástico de valor medio
+  PAPEL: 5, // Papel alrededor de la mitad del valor del plástico
+  METAL: 25, // El metal tiene un valor muy alto
+  ORGANICO: 2, // Orgánico de bajo valor
+  OTRO: 1, // Otros difíciles de reciclar
 };
 
 // Conversion rate: 1 point = Rp 50
 export const POINTS_TO_RUPIAH = 50;
 
-// Minimum berat (kg) per transaksi
+// Peso mínimo (kg) por transacción
 export const MIN_WEIGHT = 0.1;
 
-// Maximum berat (kg) per transaksi
+// Peso máximo (kg) por transacción
 export const MAX_WEIGHT = 20;

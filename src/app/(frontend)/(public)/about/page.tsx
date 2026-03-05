@@ -14,31 +14,31 @@ export default function AboutUsPage() {
       <section className="space-y-12">
         {/* Hero */}
         <div className="mx-auto max-w-3xl space-y-4 px-4 text-center">
-          <h1 className="text-4xl font-bold md:text-5xl">Tentang GreenPay</h1>
+          <h1 className="text-4xl font-bold md:text-5xl">Acerca de GreenPay</h1>
           <p className="text-muted-foreground text-sm">
-            Kami adalah platform digital yang mengubah sampah menjadi nilai.
-            GreenPay hadir untuk mendorong perubahan gaya hidup lebih ramah
-            lingkungan melalui insentif digital yang nyata.
+            Somos una plataforma digital que convierte basura en valor.
+            GreenPay está aquí para impulsar un cambio hacia estilos de vida más
+            ecológicos mediante incentivos digitales reales.
           </p>
         </div>
 
-        {/* Visi Misi Nilai */}
+        {/* Vision, Mission, Values */}
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 md:grid-cols-3">
           {[
             {
               icon: <Recycle className="h-10 w-10 text-green-600" />,
-              title: "Visi",
-              desc: "Mewujudkan masyarakat yang sadar dan bertanggung jawab terhadap pengelolaan sampah demi masa depan yang berkelanjutan.",
+              title: "Visión",
+              desc: "Lograr una sociedad consciente y responsable con la gestión de residuos para un futuro sostenible.",
             },
             {
               icon: <Leaf className="h-10 w-10 text-emerald-500" />,
-              title: "Misi",
-              desc: "Menyediakan sistem penukaran sampah menjadi saldo digital yang mudah, cepat, dan terintegrasi dengan ekosistem digital lokal.",
+              title: "Misión",
+              desc: "Proporcionar un sistema para intercambiar basura por saldo digital que sea fácil, rápido e integrado con el ecosistema digital local.",
             },
             {
               icon: <Users className="text-primary h-10 w-10" />,
-              title: "Nilai Kami",
-              desc: "Inovasi, keberlanjutan, transparansi, dan kolaborasi dengan komunitas lokal dan mitra usaha.",
+              title: "Nuestros valores",
+              desc: "Innovación, sostenibilidad, transparencia y colaboración con comunidades locales y socios comerciales.",
             },
           ].map((item, i) => (
             <div
@@ -54,17 +54,16 @@ export default function AboutUsPage() {
 
         {/* CTA */}
         <div className="mt-12 space-y-4 px-4 text-center">
-          <h2 className="text-2xl font-bold">Bergabung Bersama Kami</h2>
+          <h2 className="text-2xl font-bold">Únete a nosotros</h2>
           <p className="text-muted-foreground mx-auto max-w-md text-sm">
-            Jadilah bagian dari perubahan. Bersama GreenPay, setiap sampahmu
-            punya nilai!
+            Sé parte del cambio. ¡Con RenovaRed, cada basura tuya tiene valor!
           </p>
           <Button
             size="lg"
             className="relative cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]"
             asChild
           >
-            <Link href="/register">Daftar Sekarang</Link>
+            <Link href="/register">Regístrate ahora</Link>
           </Button>
         </div>
       </section>

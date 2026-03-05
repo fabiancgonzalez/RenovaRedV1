@@ -1,8 +1,8 @@
 import React from "react";
 
 export const metadata = {
-  title: "Manajemen User | GreenPay Admin",
-  description: "Kelola akun dan tugas User lapangan GreenPay.",
+  title: "Gestión de Usuarios | GreenPay Admin",
+  description: "Administra las cuentas y tareas de los usuarios de  RenovaRed.",
   alternates: {
     canonical: `${process.env.APP_URL}/admin/users`,
   },

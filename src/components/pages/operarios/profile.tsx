@@ -11,11 +11,11 @@ import EditProfileDialog from "./profileEdit";
 import ChangePasswordDialog from "./changePassword";
 
 import { useFetch } from "@/hooks/useFetch";
-import { UserData } from "@/types";
+import { DatosUsuario } from "@/types";
 import Link from "next/link";
 
 export default function ProfileSection() {
-  const { data: user, fetch: refetchUser } = useFetch<UserData>({
+  const { data: user, fetch: refetchUser } = useFetch<DatosUsuario>({
     url: "/api/users/me",
     fetcherParams: {
       method: "get",
@@ -55,7 +55,7 @@ export default function ProfileSection() {
                 <div>
                   <div className="flex max-w-full items-center gap-3">
                     <h2 className="text-primary line-clamp-2 max-w-[12rem] text-xl font-semibold sm:max-w-[16rem] sm:text-2xl">
-                      {user?.name}
+                      {user?.nombre}
                     </h2>
                   </div>
                   <p className="text-muted-foreground text-xs">
@@ -81,10 +81,10 @@ export default function ProfileSection() {
               <Card className="hover:border-primary flex h-full cursor-pointer flex-col items-center justify-center gap-2 p-6 transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
                 <CheckSquare className="text-primary h-12 w-12" />
                 <h3 className="text-primary text-center text-lg font-semibold">
-                  Verifikasi Sampah
+                  Verificar basura
                 </h3>
                 <p className="text-muted-foreground text-center text-sm">
-                  Cek dan validasi setoran sampah oleh warga
+                  Revisa y valida los depósitos de basura por los ciudadanos
                 </p>
               </Card>
             </Link>
@@ -93,10 +93,10 @@ export default function ProfileSection() {
               <Card className="hover:border-primary flex h-full cursor-pointer flex-col items-center justify-center gap-2 p-6 transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]">
                 <Clock className="text-primary h-12 w-12" />
                 <h3 className="text-primary text-center text-lg font-semibold">
-                  Riwayat Transaksi
+                  Historial de transacciones
                 </h3>
                 <p className="text-muted-foreground text-center text-sm">
-                  Melihat riwayat verifikasi dan transaksi sampah
+                  Ver el historial de verificación y transacciones de basura
                 </p>
               </Card>
             </Link>

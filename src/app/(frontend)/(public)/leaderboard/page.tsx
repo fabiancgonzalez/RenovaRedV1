@@ -11,7 +11,7 @@ import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { withSuspense } from "@/hoc/withSuspense";
 import { usePagination } from "@/hooks/usePagination";
-import { LeaderboardData } from "@/types";
+import { DatosClasificacion } from "@/types";
 import Image from "next/image";
 import * as React from "react";
 
@@ -22,7 +22,7 @@ function Leaderboard() {
     data: leaderboard,
     pagination,
     handlePageChange,
-  } = usePagination<LeaderboardData>({
+  } = usePagination<DatosClasificacion>({
     apiEndpoint: "/api/leaderboard",
   });
 
@@ -33,7 +33,7 @@ function Leaderboard() {
           {/* title */}
           <div>
             <h1 className="text-primary text-4xl font-bold md:text-5xl">
-              Peringkat Terbaik
+              Clasificación de Usuarios
             </h1>
           </div>
 
@@ -55,10 +55,10 @@ function Leaderboard() {
                 </div>
                 <div className="mt-6 max-w-24 text-center">
                   <h2 className="truncate text-xl font-semibold">
-                    {leaderboard?.users[1].name}
+                    {leaderboard?.usuarios[1].nombre}
                   </h2>
                   <h3 className="text-primary text-2xl font-semibold">
-                    {leaderboard?.users[1].points} pts
+                    {leaderboard?.usuarios[1].puntos} pts
                   </h3>
                 </div>
               </div>
@@ -77,10 +77,10 @@ function Leaderboard() {
                 </div>
                 <div className="mt-6 max-w-24 text-center">
                   <h2 className="truncate text-xl font-semibold">
-                    {leaderboard?.users[0].name}
+                    {leaderboard?.usuarios[0].nombre}
                   </h2>
                   <h3 className="text-primary text-2xl font-semibold">
-                    {leaderboard?.users[0].points} pts
+                    {leaderboard?.usuarios[0].puntos} pts
                   </h3>
                 </div>
               </div>
@@ -99,10 +99,10 @@ function Leaderboard() {
                 </div>
                 <div className="mt-6 max-w-24 text-center">
                   <h2 className="truncate text-xl font-semibold">
-                    {leaderboard?.users[2].name}
+                    {leaderboard?.usuarios[2].nombre}
                   </h2>
                   <h3 className="text-primary text-2xl font-semibold">
-                    {leaderboard?.users[2].points} pts
+                    {leaderboard?.usuarios[2].puntos} pts
                   </h3>
                 </div>
               </div>
@@ -110,13 +110,13 @@ function Leaderboard() {
 
             {/* other ranks */}
             <div className="space-y-3">
-              {leaderboard?.users.slice(3).map((user) => (
+              {leaderboard?.usuarios.slice(3).map((user) => (
                 <Card key={user.id} className="p-6">
                   <div className="flex justify-between">
                     <div className="flex items-center gap-3">
                       <div className="flex items-center gap-3">
                         <div className="from-chart-1 to-chart-3 text-primary-foreground flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br font-semibold">
-                          {user.currentRank}
+                          {user.rangoActual}
                         </div>
 
                         {/* Avatar dan info */}
@@ -133,7 +133,7 @@ function Leaderboard() {
                         </div>
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold">{user.name}</h3>
+                        <h3 className="text-lg font-semibold">{user.nombre}</h3>
                       </div>
                     </div>
 
@@ -141,9 +141,9 @@ function Leaderboard() {
                       {/* Points */}
                       <div className="text-right">
                         <p className="text-primary text-lg font-bold">
-                          {user.points.toLocaleString("id-ID")}
+                          {user.puntos.toLocaleString("id-ID")}
                         </p>
-                        <p className="text-muted-foreground text-xs">poin</p>
+                        <p className="text-muted-foreground text-xs">puntos</p>
                       </div>
                     </div>
                   </div>
@@ -154,8 +154,8 @@ function Leaderboard() {
         </div>
         <div className="flex items-center justify-center">
           <Pagination
-            currentPage={pagination?.page || 1}
-            totalPages={pagination?.totalPages || 1}
+            currentPage={pagination?.pagina || 1}
+            totalPages={pagination?.totalPaginas || 1}
             onPageChange={handlePageChange}
           />
         </div>
