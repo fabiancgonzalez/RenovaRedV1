@@ -18,8 +18,8 @@ import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
 import { QRCodeSVG } from "qrcode.react";
 import { fetcher } from "@/lib/fetcher";
-import { TrashType } from "@/generated/prisma";
-import { TrashPrepareData } from "@/types";
+import { TipoBasura } from "@/generated/prisma";
+import { DatosPreparacionBasura } from "@/types";
 import { prepareDepositTrashSchema } from "@/schemas/trash-schema";
 import RootLayout from "@/components/layouts/RootLayout";
 import Footer from "@/components/Footer";
@@ -39,64 +39,59 @@ import {
 
 type DepositFormValues = z.infer<typeof prepareDepositTrashSchema>;
 
-const trashTypes = [
-  { value: TrashType.PLASTIC, label: "Plastik" },
-  { value: TrashType.PAPER, label: "Kertas" },
-  { value: TrashType.METAL, label: "Logam" },
-  { value: TrashType.ORGANIC, label: "Organik" },
-  { value: TrashType.OTHER, label: "Lainnya" },
+const tiposBasura = [
+  { value: TipoBasura.PLASTICO, label: "Plástico" },
+  { value: TipoBasura.PAPEL, label: "Papel" },
+  { value: TipoBasura.METAL, label: "Metal" },
+  { value: TipoBasura.ORGANICO, label: "Orgánico" },
+  { value: TipoBasura.OTRO, label: "Otro" },
 ];
 
-export default withAuth(TrashDepositPage, undefined, ["USER"]);
+export default withAuth(PaginaDepositoBasura, undefined, ["USUARIO"]);
 
-function TrashDepositPage() {
-  const [step, setStep] = React.useState<1 | 2 | 3>(1);
+function PaginaDepositoBasura() {
+  const [paso, setPaso] = React.useState<1 | 2 | 3>(1);
   const [qrData, setQrData] = React.useState<string | null>(null);
   const [isPending, startTransition] = React.useTransition();
-  const [expires, setExpires] = React.useState<number>();
-  const [timeLeft, setTimeLeft] = React.useState<number>(0);
+  const [expira, setExpira] = React.useState<number>();
+  const [tiempoRestante, setTiempoRestante] = React.useState<number>(0);
 
-  // Ref untuk QR Code SVG
   const qrRef = React.useRef<SVGSVGElement>(null);
 
   React.useEffect(() => {
-    if (!expires) return;
+    if (!expira) return;
 
-    const updateTimeLeft = () => {
-      const diff = Math.max(0, Math.floor((expires - Date.now()) / 1000));
-      setTimeLeft(diff);
+    const actualizarTiempo = () => {
+      const diff = Math.max(0, Math.floor((expira - Date.now()) / 1000));
+      setTiempoRestante(diff);
     };
 
-    updateTimeLeft();
-    const timer = setInterval(updateTimeLeft, 1000);
+    actualizarTiempo();
+    const timer = setInterval(actualizarTiempo, 1000);
 
     return () => clearInterval(timer);
-  }, [expires]);
+  }, [expira]);
 
-  function countdownDisplay(seconds: number) {
-    const { minutes, seconds: s } = formatSeconds(seconds, {
+  function mostrarCuentaRegresiva(segundos: number) {
+    const { minutes, seconds: s } = formatSeconds(segundos, {
       padHours: true,
       alwaysShowDays: false,
     });
 
-    return `${minutes} Menit ${s} Detik`;
+    return `${minutes} Minutos ${s} Segundos`;
   }
 
-  // Fungsi untuk download QR Code
-  const downloadQRCode = () => {
-    if (!qrRef.current || !qrData || timeLeft <= 0) return;
+  const descargarQRCode = () => {
+    if (!qrRef.current || !qrData || tiempoRestante <= 0) return;
 
     try {
-      // Buat canvas dari SVG
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
       const img = new Image();
 
-      // Set ukuran canvas
       canvas.width = 200;
       canvas.height = 200;
 
-      // Konversi SVG ke data URL
       const svgData = new XMLSerializer().serializeToString(qrRef.current);
       const svgBlob = new Blob([svgData], {
         type: "image/svg+xml;charset=utf-8",
@@ -104,40 +99,34 @@ function TrashDepositPage() {
       const url = URL.createObjectURL(svgBlob);
 
       img.onload = () => {
-        // Gambar background putih
         ctx!.fillStyle = "white";
         ctx!.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Gambar QR code
         ctx!.drawImage(img, 0, 0);
 
-        // Download
         const link = document.createElement("a");
-        link.download = `qr-code-setoran-${new Date().getTime()}.png`;
+        link.download = `qr-deposito-${new Date().getTime()}.png`;
         link.href = canvas.toDataURL("image/png");
         link.click();
 
-        // Cleanup
         URL.revokeObjectURL(url);
-
-        toast.success("QR Code berhasil didownload");
+        toast.success("Código QR descargado con éxito");
       };
 
       img.onerror = () => {
-        toast.error("Gagal mendownload QR Code");
+        toast.error("Error al descargar el código QR");
       };
 
       img.src = url;
     } catch (error) {
-      console.error("Download QR error:", error);
-      toast.error("Gagal mendownload QR Code");
+      console.error("Error al descargar QR:", error);
+      toast.error("Error al descargar el código QR");
     }
   };
 
   const form = useForm<DepositFormValues>({
     resolver: zodResolver(prepareDepositTrashSchema),
     defaultValues: {
-      trash: [{ trashType: TrashType.PLASTIC, weight: 0.01 }],
+      trash: [{ trashType: TipoBasura.PLASTICO, weight: 0.01 }],
     },
   });
 
@@ -145,49 +134,48 @@ function TrashDepositPage() {
   const { fields, append, remove } = useFieldArray({ control, name: "trash" });
 
   const onSubmit = (values: DepositFormValues) => {
-    if (step === 1) {
-      setStep(2);
+    if (paso === 1) {
+      setPaso(2);
       return;
     }
 
-    if (step === 2) {
+    if (paso === 2) {
       startTransition(async () => {
         try {
-          const res = await fetcher<TrashPrepareData>({
+          const res = await fetcher<DatosPreparacionBasura>({
             url: "/api/trash/prepare",
             method: "post",
             data: values,
             config: { withCredentials: true },
           });
 
-          if (res.data) {
-            setExpires(res.data?.expiresAt);
+          if (res.datos) {
+            setExpira(res.datos.expiraEn);
 
             const data = {
-              p: res.data.payloadId,
-              s: res.data.signature,
+              p: res.datos.idCarga,
+              s: res.datos.firma,
             };
 
             setQrData(encoder(data));
-            toast.success("QR Code creado con éxito");
-
-            setStep(3);
+            toast.success("Código QR creado con éxito");
+            setPaso(3);
           }
         } catch (error) {
-          console.error("Prepare trash error:", error);
+          console.error("Error al preparar depósito:", error);
           toast.error((error as Error).message || "Ocurrió un error");
         }
       });
     }
   };
 
-  const getFirstAvailableTrashType = (
-    usedTypes: TrashType[],
-  ): TrashType | null => {
-    for (const t of trashTypes) {
-      if (!usedTypes.includes(t.value)) return t.value;
+  const obtenerPrimerTipoDisponible = (
+    tiposUsados: TipoBasura[],
+  ): TipoBasura | null => {
+    for (const t of tiposBasura) {
+      if (!tiposUsados.includes(t.value)) return t.value;
     }
-    return null; // todos ya están usados
+    return null;
   };
 
   return (
@@ -200,18 +188,18 @@ function TrashDepositPage() {
 
           <Separator />
 
-          {step === 1 && (
+          {paso === 1 && (
             <Form {...form}>
               <form
                 onSubmit={form.handleSubmit(onSubmit)}
                 className="space-y-4"
               >
                 {fields.map((field, index) => {
-                  const selectedTypes = watch("trash").map((t) => t.trashType);
-                  const availableTypes = trashTypes.filter(
+                  const tiposSeleccionados = watch("trash").map((t) => t.trashType);
+                  const tiposDisponibles = tiposBasura.filter(
                     (t) =>
                       t.value === watch(`trash.${index}.trashType`) ||
-                      !selectedTypes.includes(t.value),
+                      !tiposSeleccionados.includes(t.value),
                   );
 
                   return (
@@ -230,10 +218,10 @@ function TrashDepositPage() {
                                 onValueChange={fieldProps.onChange}
                               >
                                 <SelectTrigger className="w-32 flex-shrink-0">
-                                  <SelectValue placeholder="Pilih jenis" />
+                                  <SelectValue placeholder="Tipo de basura" />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {availableTypes.map((t) => (
+                                  {tiposDisponibles.map((t) => (
                                     <SelectItem key={t.value} value={t.value}>
                                       {t.label}
                                     </SelectItem>
@@ -256,7 +244,7 @@ function TrashDepositPage() {
                                 type="number"
                                 step="0.01"
                                 min="0.01"
-                                placeholder="Berat (kg)"
+                                placeholder="Peso (kg)"
                                 className="w-full flex-shrink-0"
                                 {...fieldProps}
                                 onChange={(e) =>
@@ -275,17 +263,12 @@ function TrashDepositPage() {
                             type="button"
                             variant="destructive"
                             onClick={() => remove(index)}
-                            className=""
                           >
                             <Trash />
                           </Button>
                         ) : (
                           <div className="invisible">
-                            <Button
-                              type="button"
-                              variant="destructive"
-                              className=""
-                            >
+                            <Button type="button" variant="destructive">
                               <Trash />
                             </Button>
                           </div>
@@ -300,18 +283,18 @@ function TrashDepositPage() {
                   variant="outline"
                   className="w-32 cursor-pointer"
                   onClick={() => {
-                    const usedTypes: TrashType[] = watch("trash").map(
+                    const tiposUsados: TipoBasura[] = watch("trash").map(
                       (t) => t.trashType,
                     );
-                    const newType = getFirstAvailableTrashType(usedTypes);
-                    if (newType) {
-                      append({ trashType: newType, weight: 0.01 });
+                    const nuevoTipo = obtenerPrimerTipoDisponible(tiposUsados);
+                    if (nuevoTipo) {
+                      append({ trashType: nuevoTipo, weight: 0.01 });
                     } else {
-                      toast.error("Semua jenis sampah sudah ditambahkan");
+                      toast.error("Ya se agregaron todos los tipos de basura");
                     }
                   }}
                 >
-                  <Plus /> Tambah
+                  <Plus /> Agregar
                 </Button>
 
                 <Button
@@ -319,15 +302,15 @@ function TrashDepositPage() {
                   disabled={isPending}
                   className="w-full cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]"
                 >
-                  Lanjut Konfirmasi
+                  Continuar a confirmación
                 </Button>
               </form>
             </Form>
           )}
 
-          {step === 2 && (
+          {paso === 2 && (
             <div className="space-y-4">
-              <h3 className="font-semibold">Konfirmasi Setoran</h3>
+              <h3 className="font-semibold">Confirmar depósito</h3>
               <ul className="space-y-2">
                 {watch("trash").map((t, i) => (
                   <li
@@ -335,79 +318,79 @@ function TrashDepositPage() {
                     className="flex justify-between rounded border p-2"
                   >
                     <span>
-                      {trashTypes.find((x) => x.value === t.trashType)?.label}
+                      {tiposBasura.find((x) => x.value === t.trashType)?.label}
                     </span>
                     <span>{t.weight} kg</span>
                   </li>
                 ))}
               </ul>
               <div className="flex justify-between">
-                <Button variant="secondary" onClick={() => setStep(1)}>
-                  Kembali
+                <Button variant="secondary" onClick={() => setPaso(1)}>
+                  Volver
                 </Button>
                 <Button
                   onClick={form.handleSubmit(onSubmit)}
                   disabled={isPending}
                   className="cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]"
                 >
-                  Buat QR Code
+                  Generar código QR
                 </Button>
               </div>
             </div>
           )}
 
-          {step === 3 && qrData && (
+          {paso === 3 && qrData && (
             <div className="space-y-4 text-center">
-              <h3 className="font-semibold">QR Code Setoran</h3>
+              <h3 className="font-semibold">Código QR del depósito</h3>
 
               <div className="border-foreground mx-auto flex h-[200px] w-[200px] items-center justify-center rounded border">
-                {timeLeft > 0 ? (
+                {tiempoRestante > 0 ? (
                   <QRCodeSVG ref={qrRef} value={qrData} size={200} />
                 ) : (
                   <div className="bg-muted-foreground flex h-full w-full items-center justify-center">
                     <span className="text-foreground text-lg font-bold">
-                      QR Kadaluarsa
+                      QR Expirado
                     </span>
                   </div>
                 )}
               </div>
 
               <p className="text-muted-foreground grid text-sm">
-                Tunjukkan QR Code ini ke operarios.
+                Muestra este código QR al operario.
                 <span className="text-xs">
-                  {timeLeft > 0 ? (
+                  {tiempoRestante > 0 ? (
                     <>
-                      Kadaluarsa dalam{" "}
+                      Expira en{" "}
                       <span className="font-semibold">
-                        {countdownDisplay(timeLeft)}
+                        {mostrarCuentaRegresiva(tiempoRestante)}
                       </span>
                     </>
                   ) : (
-                    <span className="font-semibold">QR sudah kadaluarsa</span>
+                    <span className="font-semibold">El QR ya expiró</span>
                   )}
                 </span>
               </p>
 
               <div className="grid grid-cols-2 gap-x-3">
-                {timeLeft > 0 && (
+                {tiempoRestante > 0 && (
                   <Button
                     variant="outline"
-                    onClick={downloadQRCode}
+                    onClick={descargarQRCode}
                     className="cursor-pointer"
                   >
                     <Download />
-                    Download QR Code
+                    Descargar QR
                   </Button>
                 )}
 
                 <Button
                   className={cn(
                     "cursor-pointer bg-[linear-gradient(270deg,var(--chart-1),var(--chart-2),var(--chart-3),var(--chart-4))] bg-[length:200%_200%] shadow transition-all duration-300 hover:shadow-[0_0_10px_4px_rgba(166,255,0,0.4)]",
-                    !(timeLeft > 0) && "col-span-2",
+                    !(tiempoRestante > 0) && "col-span-2",
                   )}
-                  onClick={() => setStep(1)}
+                  onClick={() => setPaso(1)}
                 >
-                  Setor Lagi
+                  Depositar de nuevo
                 </Button>
               </div>
             </div>
